@@ -383,7 +383,13 @@ The page has not been tested in Firefox or Safari. It uses only standard D3 v7, 
 
 ## Division of responsibilities
 
-All three members, **Praneeth Yashovardhan Kadem (pk3206)**, **Bhavana Peruri (bp2847)** and **Likhith Vardhan Goruputi (lvg8030)**, contributed equally to every part of the project: choosing the questions and datasets, building the data pipelines, sketching and implementing the visualizations, verifying the results, and writing the report.
+All three of us chose the topic, the eight questions and the datasets together, reviewed each other's charts and numbers, and agreed on how to interpret the results. Within that, the work was divided as follows.
+
+**Praneeth Yashovardhan Kadem (pk3206)** built the main data-processing pipeline (Pipeline B): the scripts that download and aggregate the zone entries, tunnel crossings, taxi speeds, crashes, subway ridership and Citi Bike trips into the tables every chart reads. He led the speed and safety questions (Q4, Q5 and Q7), including the comparison with the rest of the city and the crash analysis by neighborhood, assembled the Milestone 2 report, and set up the first version of the D3 page in Milestone 3.
+
+**Bhavana Peruri (bp2847)** led the transit and neighborhood questions (Q6 and Q8): the subway origin–destination and Citi Bike comparisons, the origin map, and the neighborhood scorecard that brings the other results together. She drew the hand-drawn sketches that set the chart types and interactions for Milestone 2, and reviewed the charts for readability and labelling.
+
+**Likhith Vardhan Goruputi (lvg8030)** led the vehicle-entry questions (Q1–Q3): the entry-point heatmap, the vehicle-class trends and the untolled-roadway view. He built the early data pipeline and Vega-Lite sketches (Pipeline A), handled the response to the Milestone 2 feedback (choosing the final pipeline, the tunnel comparison check and the rebuilt subway table), and put together the final report: the Data and Conclusion sections, the README files, the PDF and the repository.
 
 ## AI use statement
 
@@ -398,9 +404,10 @@ for earlier milestones.
   wrote and ran the browser test and screenshot scripts. The Milestone 3 chart code it builds on was also first drafted by Claude.
 - **Data checking:** Claude queried the MTA's public dataset to check the two flagged Q2 weeks and recomputed every number quoted in this
   report from our processed CSVs.
-- **Writing:** Claude drafted the introduction, the "In short" lines, the Answer paragraphs, the "What changed" list and this README from our
-  Milestone 3 text and the recomputed numbers. We reviewed every number and edited the wording.
+- **Writing:** Claude drafted the introduction, the "In short" lines, the Answer paragraphs, the Data and Conclusion sections, the "What
+  changed" list and this README from our Milestone 3 text and the recomputed numbers, and exported the page to PDF. We reviewed every number
+  and edited the wording.
 - **Not AI:** the topic, the eight questions and the order they are told in, the choice of datasets and processing rules (Milestones 1–2),
   the hand-drawn sketches, and the interpretation decisions (treating every result as an association, not a causal effect).
 - **Split of work:** for Milestone 4, most of the code and first-draft text came from Claude; the team's work was deciding what to change,
-  reviewing and correcting the drafts, verifying the results, testing the page and writing the final wording.
+  reviewing and correcting the drafts, verifying the results and testing the page.

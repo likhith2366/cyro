@@ -171,12 +171,12 @@ Per the course AI policy, this is how AI was used for Milestone 4 (the same stat
   wrote and ran the browser test and screenshot scripts.
 - **Data checking:** Claude queried the MTA's public dataset to check the two flagged Q2 weeks and recomputed every number quoted in the
   report from our processed CSVs.
-- **Writing:** Claude drafted the introduction, the "In short" lines, the Answer paragraphs, the "What changed" list and the Milestone 4
-  README. The team reviewed every number and edited the wording.
+- **Writing:** Claude drafted the introduction, the "In short" lines, the Answer paragraphs, the Data and Conclusion sections, the "What
+  changed" list and the Milestone 4 README, and exported the page to PDF. The team reviewed every number and edited the wording.
 - **Not AI:** the topic, the questions and their order, the datasets and processing rules (Milestones 1–2), the hand-drawn sketches, and the
   interpretation decisions (results are associations, not causal effects).
 - **Split of work:** most of the Milestone 4 code and first-draft text came from Claude; the team decided what to change, reviewed and
-  corrected the drafts, verified the results, tested the page and wrote the final wording.
+  corrected the drafts, verified the results and tested the page.
 
 ### Milestone 3
 
