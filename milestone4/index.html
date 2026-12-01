@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congestion Pricing in NYC: What Changed After the Toll? · Team cyro · Milestone 4</title>
+<meta name="description" content="Interactive D3 report on New York City's congestion pricing toll: traffic, speed, safety and transit before and after January 5, 2025.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232a78d6%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav aria-label="Sections">
+    <span class="brand">cyro · Final</span>
+    <a href="#top">Overview</a><a href="#data">Data</a>
+    <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a>
+    <a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a>
+    <a href="#conclusion">Conclusion</a><a href="#limits">Limits</a><a href="#changes">Changes</a><a href="#team">Team</a><a href="#ai">AI use</a>
+  </nav>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="kicker">CS-GY 6313 B Information Visualization · Fall 2026 · Milestone 4</div>
+  <h1>Congestion Pricing in New York City: What Changed After the Toll?</h1>
+  <p class="meta">
+    <b>Team cyro (Team 3):</b> Praneeth Yashovardhan Kadem (pk3206), Bhavana Peruri (bp2847), Likhith Vardhan Goruputi (lvg8030) ·
+    Repository: <a href="https://github.com/likhith2366/cyro">github.com/likhith2366/cyro</a> ·
+    Report: <a href="https://github.com/likhith2366/cyro/blob/main/milestone4/README.md">milestone4/README.md</a>
+  </p>
+
+  <h2 style="margin-top:22px">Introduction</h2>
+  <p>On <b>January 5, 2025</b>, New York became the first U.S. city to charge drivers for entering its core. Most vehicles that enter
+  Manhattan at or below 60th Street, the <b>Congestion Relief Zone</b>, pay a toll: $9 for a car at peak times (5 a.m.–9 p.m. on weekdays,
+  9 a.m.–9 p.m. on weekends) and less overnight. Two roads inside the zone, the <b>FDR Drive</b> and the <b>West Side Highway</b>, are not tolled.</p>
+  <p>The toll has been argued about loudly: supporters point to faster, safer streets and new transit money, critics say it burdens
+  commuters from the outer boroughs and New Jersey. This page lets you look at the public evidence yourself, using MTA, NYPD, Citi Bike and
+  NYC Planning data. Our eight questions move from <b>who still drives in</b> (Q1–Q3), to <b>whether the streets changed</b> (Q4–Q5),
+  <b>where trips went</b> (Q6), <b>whether it got safer</b> (Q7) and finally <b>which neighborhoods gained or paid</b> (Q8).</p>
+  <p class="data-note">2025 also brought return-to-office changes, weather and construction, so we always compare the zone with the ring just
+  outside it (within 2 km) and with the rest of the city, and we describe differences as <b>associations, not proof</b> that the toll caused them.</p>
+
+  <h2 style="margin-top:26px">The eight answers at a glance</h2>
+  <div class="glance">
+    <a href="#q1"><div class="gq">Q1 · WHEN & WHERE</div><div class="gt">When and where do vehicles enter the zone?</div>
+      <div class="ga">≈496,000 tolled entries a weekday; East 60th St is busiest; peak at 8 a.m.<span class="verdict v-info">pattern</span></div></a>
+    <a href="#q2"><div class="gq">Q2 · CHANGE</div><div class="gt">How have entries changed since the toll?</div>
+      <div class="ga">Still falling in year two: cars −8% at peak, trucks −25%, taxis flat.<span class="verdict v-yes">down</span></div></a>
+    <a href="#q3"><div class="gq">Q3 · AVOIDANCE</div><div class="gt">Are drivers shifting to the untolled FDR / West Side Hwy?</div>
+      <div class="ga">No growth: the untolled share has stayed between 11% and 12.4% a month since toll day.<span class="verdict v-no">no sign</span></div></a>
+    <a href="#q4"><div class="gq">Q4 · SPEED</div><div class="gt">Is traffic in the zone faster?</div>
+      <div class="ga">Slightly: +0.27 mph (+3%), reversing a multi-year slowdown, while the rest of NYC slowed.<span class="verdict v-yes">modest</span></div></a>
+    <a href="#q5"><div class="gq">Q5 · SPILLOVER</div><div class="gt">Did it get worse just outside the zone?</div>
+      <div class="ga">Not overall (crashes −1.5%, speed −0.14 mph), but 7 of 12 nearby areas had more crashes.<span class="verdict v-mixed">mixed</span></div></a>
+    <a href="#q6"><div class="gq">Q6 · TRANSIT</div><div class="gt">Did more people ride the subway or Citi Bike in?</div>
+      <div class="ga">Subway +3.4% into the zone, but ridership grew citywide; Citi Bike −7%.<span class="verdict v-mixed">mixed</span></div></a>
+    <a href="#q7"><div class="gq">Q7 · SAFETY</div><div class="gt">Did crashes inside the zone fall vs. the rest of NYC?</div>
+      <div class="ga">Only briefly: −3% in 2025, back to the 2024 level in 2026.<span class="verdict v-no">no lasting gain</span></div></a>
+    <a href="#q8"><div class="gq">Q8 · WHO GAINED</div><div class="gt">Which areas gained and which paid?</div>
+      <div class="ga">Differences are by outcome more than by place; safety is what separates neighborhoods.<span class="verdict v-mixed">uneven</span></div></a>
+  </div>
+  <ul class="how">
+    <li>Hover (or tap) any mark for exact numbers</li>
+    <li>Buttons and menus above each chart change the view</li>
+    <li>A “Data table” toggle under every chart lists the exact values</li>
+    <li>On a phone, wide charts scroll sideways</li>
+  </ul>
+</section>
+
+<section class="q" id="data">
+  <h2>Data</h2>
+  <p>All data is public. We downloaded it through the Socrata API, aggregated it with Python scripts in <code>scripts/</code> (Pipeline B,
+  run with <code>run_all.sh</code>), and every chart on this page reads the resulting tables in <code>data/processed/</code>. The tables
+  were extracted on <b>November 2, 2026</b>.</p>
+  <table class="simple">
+    <tr><th>Dataset</th><th>Publisher</th><th>Coverage used</th><th>Used in</th></tr>
+    <tr><td><a href="https://data.ny.gov/d/t6yz-b64h">Congestion Relief Zone Vehicle Entries</a></td><td>MTA</td>
+      <td>Jan 5, 2025 – Oct 2026; entries by entry point, hour, vehicle class, tolled vs. untolled roadway</td><td>Q1, Q2, Q3</td></tr>
+    <tr><td><a href="https://data.ny.gov/d/ebfx-2m7v">Bridges and Tunnels Hourly Crossings</a></td><td>MTA</td>
+      <td>2024–2025, Manhattan-bound, Hugh L. Carey and Queens Midtown tunnels</td><td>Q2 (before vs. after)</td></tr>
+    <tr><td><a href="https://data.ny.gov/d/6p29-6xqn">CBD Taxi and For-Hire Vehicle Speeds</a></td><td>MTA / NYC TLC</td>
+      <td>Oct 2019 – Aug 2025, monthly, three areas</td><td>Q4, Q5, Q8</td></tr>
+    <tr><td><a href="https://data.cityofnewyork.us/d/h9gi-nx95">Motor Vehicle Collisions – Crashes</a></td><td>NYPD</td>
+      <td>Jan 2023 – Sep 2026, crashes with coordinates</td><td>Q5, Q7, Q8</td></tr>
+    <tr><td>Subway Hourly Ridership (<a href="https://data.ny.gov/d/wujg-7c2s">2020–2024</a>,
+      <a href="https://data.ny.gov/d/5wq4-mkjj">2025+</a>)</td><td>MTA</td><td>Jan 2024 – Sep 2026, fare entries per station</td><td>Q6, Q8</td></tr>
+    <tr><td>Subway Origin-Destination Ridership Estimates (<a href="https://data.ny.gov/d/jsu2-fbtj">2024</a>,
+      <a href="https://data.ny.gov/d/y2qv-fytt">2025</a>)</td><td>MTA</td><td>October 2024 and October 2025, weekday trips into the zone</td><td>Q6</td></tr>
+    <tr><td><a href="https://citibikenyc.com/system-data">Citi Bike System Data</a></td><td>Citi Bike / Lyft</td>
+      <td>October 2024 and October 2025, trips ending in the zone</td><td>Q6, Q8</td></tr>
+    <tr><td><a href="https://data.cityofnewyork.us/d/9nt8-h7nd">2020 Neighborhood Tabulation Areas</a></td><td>NYC Planning</td>
+      <td>Neighborhood boundaries</td><td>Maps, Q5, Q6, Q8</td></tr>
+  </table>
+  <p class="data-note"><b>Areas.</b> Every location is labelled <i>inside the zone</i>, <i>adjacent</i> (outside it but within 2 km of
+  our zone outline) or <i>rest of NYC</i>. Comparisons always use the same calendar months in each year, and partial months are dropped.
+  Detailed processing notes for each question are in its “Methods and caveats” panel and in the repository README.</p>
+</section>
+
+<!-- ============================== PART 1 ============================== -->
+<div class="chapter"><div class="cn">Part 1 · Questions 1–3</div><h2>Who still drives into the zone?</h2>
+  <p>We start with the traffic itself: when vehicles arrive, how that changed after the toll, and whether drivers moved onto the two
+  roads that are not tolled.</p></div>
+
+<section class="q" id="q1">
+  <div class="qnum">Question 1</div>
+  <h2 class="question">When and where do vehicles enter the zone on a typical weekday, and which entry points are the busiest?</h2>
+  <p class="inshort"><b>In short:</b> about 496,000 tolled entries a weekday, with East 60th St alone taking 15%. Entries build from a 2 a.m.
+  low to an 8 a.m. peak and stay high until evening.</p>
+  <p class="hint">click a row or bar (or use the “Profile for” menu) to see that entry point's hourly profile below; switch between tolled and untolled entries with the buttons.</p>
+  <div class="chart-title">Average weekday entries by entry point and hour</div>
+  <p class="scroll-hint">← Scroll the chart sideways →</p>
+  <div class="viz" id="q1-viz"></div>
+  <p class="viz-caption">Data: MTA Congestion Relief Zone Vehicle Entries, average over 452 non-holiday weekdays from Jan 5, 2025 to Oct 23, 2026
+    (<code>q1_weekday_profile.csv</code>).</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>The heatmap has one row per entry point (sorted by daily volume) and one column per hour; darker cells mean more vehicles. The bars on
+    the right give each entry point's daily total, and the line chart below compares the selected entry point's hourly profile with the
+    average of all twelve.</p>
+    <p><b>East 60th St</b> is by far the busiest entry (about 76,000 a day), followed by the FDR Drive, the West Side Highway, the Queens
+    Midtown Tunnel and the Lincoln Tunnel (43,000–52,000 each). Across all points traffic is lowest around <b>2 a.m.</b> (about 5,600 entries
+    an hour) and highest at <b>8 a.m.</b> (about 31,000). The tunnels from New Jersey and Brooklyn have a sharp morning peak, while East 60th
+    St stays high from late morning into the evening. Switching to <b>excluded-roadway entries</b> shows that untolled traffic is
+    concentrated at four points: the FDR Drive (≈29,500 a day), the Brooklyn Bridge (≈20,000), the Hugh L. Carey Tunnel (≈10,200) and the
+    West Side Highway (≈5,300).</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>On a typical weekday about half a million tolled vehicles enter the zone. Entry is concentrated at the northern boundary (East 60th
+    St, FDR Drive, West Side Highway) and the Queens Midtown and Lincoln tunnels. Commuter crossings from New Jersey and Brooklyn drive a
+    sharp 7–9 a.m. peak, while the 60th Street entries carry steady traffic through the middle of the day. Untolled traffic exists at only
+    four entry points, which is the starting point for Q3.</p>
+  </div>
+  <details class="more"><summary>Methods and caveats</summary>
+    <p>Federal holidays are excluded from the 452-day denominator. The MTA applies the same 5 a.m.–9 p.m. peak window on a holiday weekday
+    as on any other weekday, so the <i>peak</i> and <i>overnight</i> labels used in Q2 and Q3 are unaffected by this choice. The processed
+    table covers weekdays only, which is why the weekday/weekend toggle from our Milestone 2 sketch became the tolled/untolled toggle.</p>
+  </details>
+  <details class="code" data-src="js/q1.js"><summary>Show the D3 code (js/q1.js)</summary><pre><code></code></pre></details>
+</section>
+
+<section class="q" id="q2">
+  <div class="qnum">Question 2</div>
+  <h2 class="question">How has the number of entries changed since the toll started, and is the change different by vehicle class or for peak vs. overnight?</h2>
+  <p class="inshort"><b>In short:</b> entries kept falling in the toll's second year, mostly private cars (−8% at peak) and trucks
+  (−25% for multi-unit), while taxis and ride-hail stayed flat. Before vs. after, the two tunnels we can compare carried 1–3% fewer vehicles in 2025.</p>
+  <p class="hint">switch to “% change” to compare each 2026 week with the same week of 2025; drag across the grey strip at the bottom to zoom all six panels (double-click to reset).</p>
+  <div class="chart-title">Since the toll: weekly entries by vehicle class, peak vs. overnight</div>
+  <p class="scroll-hint">← Scroll the chart sideways →</p>
+  <div class="viz" id="q2-viz"></div>
+  <p class="viz-caption">Data: MTA CRZ Vehicle Entries, weekly sums by vehicle class and toll period, weeks starting Jan 5, 2025 – Sep 27, 2026
+    (<code>q2_weekly_by_class.csv</code>). Each panel has its own y-axis because volumes differ by 100×.</p>
+  <div class="chart-title">Before vs. after: Manhattan-bound tunnel crossings, each 2025 month vs. the same month of 2024</div>
+  <p class="scroll-hint">← Scroll the chart sideways →</p>
+  <div class="viz" id="q2-viz-bt"></div>
+  <p class="viz-caption">Data: MTA Bridges and Tunnels Hourly Crossings, all vehicle classes (<code>q2_bt_yoy.csv</code>). These two tunnels are
+    the only entry points with counts from before the toll.</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>The small multiples show weekly entries for each vehicle class, split into the <b>peak</b> period (blue) and <b>overnight</b>
+    (orange). Cars, pickups and vans make up 56% of all entries and taxis/for-hire vehicles 38%; both dip around holidays. Comparing
+    Jan–Sep 2026 with the same weeks of 2025, car entries were <b>8% lower at peak</b> and 7% lower overnight, while <b>taxis and for-hire
+    vehicles stayed flat</b> (+0.1% peak, +5% overnight). Multi-unit trucks (−25%) and motorcycles (−33%) fell the most; single-unit trucks
+    dropped at peak (−7%) but rose overnight (+7%).</p>
+    <p>The zone counts only start on toll day, so the bar chart provides the before/after view. Manhattan-bound crossings at the
+    <b>Hugh L. Carey Tunnel were 3.4% lower in 2025</b> than in 2024 and at the <b>Queens Midtown Tunnel 0.9% lower</b>. The drop was largest
+    in the first months (about −7% in February at both) and faded later in the year.</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>Entries fell when the toll started and kept falling in its second year, but the change is modest and uneven by class. Private cars and
+    trucks account for the decline; taxis and ride-hail vehicles, whose trips are paid for by passengers, did not change. Single-unit trucks
+    moved slightly from peak to the cheaper overnight period, which is consistent with some deliveries shifting their timing. For cars the
+    peak and overnight declines are similar, so we see no broad shift of car trips into the night.</p>
+  </div>
+  <details class="more"><summary>Methods and caveats: the two dropped weeks, tunnel-vs-zone check, vehicle classes</summary>
+    <p><b>Two preliminary weeks removed (resolved since Milestone 3).</b> In our extraction of Nov 2, 2026 the weeks starting Oct 4 and Oct 11,
+    2026 showed every class suddenly shifting from peak to overnight. On Nov 30, 2026 we re-queried the MTA's live dataset: those weeks have
+    since been revised and now look normal. The weekly totals barely changed; only the peak/overnight split had been preliminary.</p>
+    <table class="simple">
+      <tr><th>Week starting</th><th class="num">Overnight share, our Nov 2 extract</th><th class="num">Overnight share, MTA source on Nov 30</th><th class="num">Total entries, difference</th></tr>
+      <tr><td>Aug 2, 2026</td><td class="num">24.6%</td><td class="num">24.3%</td><td class="num">0.0%</td></tr>
+      <tr><td>Sep 27, 2026</td><td class="num">24.4%</td><td class="num">24.0%</td><td class="num">+0.1%</td></tr>
+      <tr><td>Oct 4, 2026</td><td class="num"><b>27.0%</b></td><td class="num">23.9%</td><td class="num">+1.4%</td></tr>
+      <tr><td>Oct 11, 2026</td><td class="num"><b>29.7%</b></td><td class="num">24.1%</td><td class="num">0.0%</td></tr>
+    </table>
+    <p>We therefore end the chart at the week of Sep 27, 2026. The comparison also shows that the MTA re-labels a small share of entries
+    between peak and overnight after first publication (about 0.3–0.4 percentage points in ordinary weeks), so the class-by-period
+    percentages above can move by roughly a point if the pipeline is re-run (<code>scripts/q1_q3_crz_entries.py</code>).</p>
+    <p><b>Can the tunnel counts stand in for zone entries?</b> Only if they count the same traffic. From February 2025 on we compared them month by
+    month (<code>scripts/q2_overlap_check.py</code>): both tunnels record about 98 crossings for every 100 zone entries at that point, with a
+    month-to-month spread of 1.4% (Queens Midtown) and 2.3% (Hugh L. Carey) and correlations of 0.98 and 0.96. At the Carey Tunnel this
+    holds only once excluded-roadway entries are counted, because about a third of its traffic exits straight onto the untolled West Side
+    Highway and FDR Drive. The two tunnels carry about 14% of zone entries, so this before/after view says nothing about the other ten entry points.</p>
+    <p><b>Vehicle classes.</b> The tunnel data uses axle-based classes and has no taxi/FHV class (a yellow cab is a 2-axle car there), so the
+    before/after chart uses all classes combined rather than mixing taxis into “cars”.</p>
+  </details>
+  <details class="code" data-src="js/q2.js"><summary>Show the D3 code (js/q2.js)</summary><pre><code></code></pre></details>
+</section>
+
+<section class="q" id="q3">
+  <div class="qnum">Question 3</div>
+  <h2 class="question">Are drivers avoiding the toll by using the FDR Drive and the West Side Highway instead?</h2>
+  <p class="inshort"><b>In short:</b> there is no sign of growing use of the untolled roads. About 11.6% of all entries are on them, and that
+  share in October 2026 (11.4%) was about the same as in January 2025 (11.5%).</p>
+  <p class="hint">click a circle on the map (or use the menu) to show that entry point's trend; click it again to go back to all twelve.</p>
+  <div class="chart-title">Tolled vs. untolled entries by entry point, and the untolled share over time</div>
+  <div class="viz" id="q3-viz"></div>
+  <p class="viz-caption">Data: MTA CRZ Vehicle Entries, tolled vs. excluded-roadway entries (<code>q1_weekday_profile.csv</code>,
+    <code>q3_excluded_share.csv</code>). Entry-point locations are approximate.</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>Each circle on the map is an entry point; its size is the weekday volume and the orange slice is the share of vehicles recorded on an
+    <b>excluded roadway</b> (they stay on the FDR Drive or West Side Highway and do not pay). The line chart shows that share week by week;
+    the dashed line marks its January 2025 level.</p>
+    <p>For all entry points together the monthly share moves between 11.0% and 12.4%, with a seasonal bump each August, and was 11.4% in October
+    2026, almost exactly its January 2025 level (11.5%). It is high at the Brooklyn Bridge (about 42%) and the FDR Drive (about 36%), but stable there too.</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>We find no evidence that untolled-road use has grown since the toll started: if drivers were increasingly routing around the toll,
+    the orange share would climb, and it has not. The data cannot say <i>why</i> a vehicle is on the FDR (it may simply be driving up the east
+    side), and because these counts start on toll day they cannot rule out a one-time shift on day one that then held steady.</p>
+  </div>
+  <details class="more"><summary>Methods and caveats</summary>
+    <p>The question as registered in our proposal asks about avoidance, which is a motive. The data can only answer the narrower question of
+    how much traffic is recorded on the untolled roadways and whether that is changing. Partial weeks (under 80% of the median weekly volume)
+    are dropped from the line chart. Overlapping entry points near 60th Street are nudged apart on the map, with a leader line to their true location.</p>
+  </details>
+  <details class="code" data-src="js/q3.js"><summary>Show the D3 code (js/q3.js)</summary><pre><code></code></pre></details>
+</section>
+
+<!-- ============================== PART 2 ============================== -->
+<div class="chapter"><div class="cn">Part 2 · Questions 4–5</div><h2>Did the streets change?</h2>
+  <p>Fewer vehicles should mean faster trips. We check speed inside the zone against its own history and against the rest of the city, and
+  then ask whether the neighborhoods just outside the zone paid for it with more traffic or crashes.</p></div>
+
+<section class="q" id="q4">
+  <div class="qnum">Question 4</div>
+  <h2 class="question">Has traffic inside the zone become faster compared with 2019–2024, and compared with the rest of the city?</h2>
+  <p class="inshort"><b>In short:</b> yes, modestly. Taxi speeds in the zone rose from 8.7 to 9.0 mph (+3%, Jan–Aug 2025 vs. Jan–Aug 2024), reversing a
+  multi-year slowdown, while the ring outside the zone and the rest of NYC got slightly slower.</p>
+  <p class="hint">switch to the index view to remove seasonality; hover for each month's value.</p>
+  <div class="chart-title">Average taxi/FHV speed by area, Oct 2019 – Aug 2025</div>
+  <p class="scroll-hint">← Scroll the chart sideways →</p>
+  <div class="viz" id="q4-viz"></div>
+  <p class="viz-caption">Data: MTA CBD Taxi and FHV Speeds, monthly (<code>m2_q4_speeds_monthly.csv</code>). Speeds are computed from taxi and
+    for-hire-vehicle trips, not all traffic. The published series ends in August 2025.</p>
+  <div class="chart-title">2025 vs. 2024 speed change, relative to the rest of NYC (difference-in-differences)</div>
+  <p class="scroll-hint">← Scroll the chart sideways →</p>
+  <div class="viz" id="q4-viz-did"></div>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>The line chart shows monthly speeds inside the zone (blue), in the adjacent ring (orange) and in the rest of the city (aqua). The grey
+    band is the spring 2020 lockdown, when streets were empty, and the black line is the start of tolling. The bar chart takes each 2025
+    month's change from the same month of 2024 and subtracts the rest-of-city change, so a bar above zero means the area improved more than
+    the rest of NYC did.</p>
+    <p>Inside-zone speeds fell every year from 11.8 mph in 2020 (when streets were emptied by the pandemic) to <b>8.5 mph in 2024</b>.
+    Jan–Aug 2025 averaged <b>9.0 mph</b>, <b>+0.27 mph (+3%)</b> over Jan–Aug 2024, while the adjacent ring and the rest of NYC each lost 0.14 mph. Inside the zone the relative gain was positive in <b>every month</b>
+    of 2025 (+0.17 to +0.65 mph); the adjacent ring hovers around zero.</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>Traffic in the zone became somewhat faster after the toll: it broke a multi-year decline and outperformed the rest of the city in every
+    month we can observe. The gain is small in absolute terms (about a quarter of a mile per hour) and did not extend to the ring around the
+    zone. Because the published speeds stop in August 2025, we cannot say whether the gain lasted into 2026.</p>
+  </div>
+  <details class="more"><summary>Methods and caveats</summary>
+    <p>The index view divides each month by the 2022–2024 average for the same calendar month. The publisher describes its three areas as the
+    Manhattan CBD, the areas adjacent to it and the rest of New York City, so “rest of NYC” excludes both the zone and its ring. The dataset
+    has no peak/off-peak split, which is why the planned peak toggle became the index toggle.</p>
+  </details>
+  <details class="code" data-src="js/q4.js"><summary>Show the D3 code (js/q4.js)</summary><pre><code></code></pre></details>
+</section>
+
+<section class="q" id="q5">
+  <div class="qnum">Question 5</div>
+  <h2 class="question">Did traffic or crashes get worse in neighborhoods just outside the zone?</h2>
+  <p class="inshort"><b>In short:</b> not overall. Across the 12 neighborhoods within 2 km, crashes fell 1.5% and injuries 10%, and taxi
+  speeds there barely moved. But 7 of the 12 had more crashes, led by Central Park and Brooklyn Heights.</p>
+  <p class="hint">switch between crashes and injuries; hover a neighborhood on the map or a bar to highlight it in both views.</p>
+  <div class="chart-title">Change in crashes per neighborhood, 2025 vs. the same months of 2024</div>
+  <div class="viz" id="q5-viz"></div>
+  <p class="viz-caption">Data: NYPD Motor Vehicle Collisions per 2020 Neighborhood Tabulation Area (<code>q5_nta_crash_change.csv</code>); speeds
+    from Q4. Hatched Manhattan neighborhoods are more than 2 km from the zone.</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>The map colors each neighborhood inside the zone or within 2 km of it by its change in crashes (or injuries): red means more, blue means
+    fewer. The ranked bars list the same neighborhoods; the dot next to each name marks whether it is inside the zone or adjacent.</p>
+    <p>Summed over the 12 adjacent neighborhoods, crashes went from 4,605 to 4,535 (<b>−1.5%</b>) and injuries from 2,318 to 2,088
+    (<b>−10%</b>). The change is uneven: <b>Central Park (+26%)</b>, <b>Brooklyn Heights (+24%)</b> and the Brooklyn Navy Yard (+15%) had
+    more crashes, while Queensbridge–Ravenswood (−21%) and Greenpoint (−12%) improved. Adjacent-area taxi speed changed by only −0.14 mph
+    (callout above the map).</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>We see no general worsening just outside the zone, either in traffic speed or in crashes. A few neighborhoods did have noticeably more
+    crashes in 2025, but they are small areas where a 20–25% rise is a few dozen crashes, and other neighbors improved by similar amounts.
+    The ring as a whole looks like the rest of the city.</p>
+  </div>
+  <details class="more"><summary>Methods and caveats</summary>
+    <p>Roughly 6% of NYPD crash records have no coordinates and are dropped before the neighborhood join, so every count is an undercount, and
+    we cannot tell whether the dropped records fall evenly across neighborhoods. A single neighborhood's percentage is therefore less reliable
+    than the ring total, which is what the answer leans on. The tooltip shows the counts behind each percentage.</p>
+  </details>
+  <details class="code" data-src="js/q5.js"><summary>Show the D3 code (js/q5.js)</summary><pre><code></code></pre></details>
+</section>
+
+<!-- ============================== PART 3 ============================== -->
+<div class="chapter"><div class="cn">Part 3 · Question 6</div><h2>Where did the trips go?</h2>
+  <p>If fewer people drive in, some of them should be arriving another way. We follow subway riders and Citi Bike trips into the zone, by the
+  neighborhood they start from.</p></div>
+
+<section class="q" id="q6">
+  <div class="qnum">Question 6</div>
+  <h2 class="question">Did more people take the subway or Citi Bike into the zone, and from which neighborhoods?</h2>
+  <p class="inshort"><b>In short:</b> subway trips into the zone rose 3.4% (Oct 2025 vs. Oct 2024), led by Canarsie, Long Island City and
+  Downtown Brooklyn, but subway use grew just as much everywhere in the city. Citi Bike trips into the zone fell 7%.</p>
+  <p class="hint">switch between subway and Citi Bike; click a neighborhood or bar (or use the menu) to draw its flow into the zone.</p>
+  <div class="chart-title">Change in trips into the zone, by origin neighborhood, October 2024 → October 2025</div>
+  <div class="viz" id="q6-viz"></div>
+  <p class="viz-caption">Data: MTA Subway Origin-Destination Ridership Estimates (<code>q6_subway_od_into_zone.csv</code>) and Citi Bike trip data
+    (<code>q6_citibike_origins.csv</code>), October of each year.</p>
+  <div class="chart-title">Subway fare entries by station area, each month vs. the same month of 2024</div>
+  <p class="scroll-hint">← Scroll the chart sideways →</p>
+  <div class="viz" id="q6-viz-trend"></div>
+  <p class="viz-caption">Data: MTA Subway Hourly Ridership (<code>q6_subway_by_area.csv</code>). Entries count where riders start, not where they go.</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>The map colors each origin neighborhood by the change in trips <b>into the zone</b> (blue = more, red = fewer, hatched = too few
+    trips to color reliably); neighborhoods inside the zone are destinations and stay grey. The bars list the nine largest gains and losses.</p>
+    <p><b>Subway:</b> estimated weekday riders into the zone rose from about 985,000 to 1,018,000 (<b>+3.4%</b>). The largest gains came
+    from Canarsie (+2,900 a day), Long Island City–Hunters Point (+2,600), Downtown Brooklyn and the Upper East Side (about +2,400 each); the
+    largest losses from the Bronx and Queens (Concourse −1,400, Flushing Meadows–Corona −900). The line chart shows that fare entries grew
+    in every area, by 7–8% in 2025 and 11–13% in 2026 compared with 2024, at stations inside and outside the zone alike.</p>
+    <p><b>Citi Bike:</b> trips ending in the zone fell from 2.46 M to 2.28 M (<b>−7%</b>), and trips from outside the zone fell more (−11%).
+    Only 15 of 106 origin neighborhoods outside the zone grew, by at most about 130 trips a month.</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>More people took the subway into the zone, from Brooklyn and Queens neighborhoods in particular, but subway ridership rose by a similar
+    amount across the whole city, so this growth is not specific to trips into the tolled area. Citi Bike trips into the zone went down, not
+    up. These data therefore do not show a clear mode shift caused by the toll; post-pandemic ridership recovery, weather and Citi Bike
+    pricing are at least as plausible explanations.</p>
+  </div>
+  <details class="more"><summary>Methods and caveats</summary>
+    <p>Both comparisons use a single month (October) in each year, chosen to avoid holiday and summer effects. The subway origin–destination
+    table was rebuilt under our final zone outline and is identical row for row to the earlier version, since no station lies in the
+    roughly 100 m strip where the two outlines disagree. The Citi Bike bar list shows origins outside the zone only, because trips that start
+    inside it are within-zone trips.</p>
+  </details>
+  <details class="code" data-src="js/q6.js"><summary>Show the D3 code (js/q6.js)</summary><pre><code></code></pre></details>
+</section>
+
+<!-- ============================== PART 4 ============================== -->
+<div class="chapter"><div class="cn">Part 4 · Question 7</div><h2>Did the zone get safer?</h2>
+  <p>Less traffic is often argued to mean fewer crashes. We compare the zone's crash trend with the adjacent ring and the rest of the city,
+  each relative to its own 2024 level.</p></div>
+
+<section class="q" id="q7">
+  <div class="qnum">Question 7</div>
+  <h2 class="question">Have crashes and injuries inside the zone gone down compared with the rest of the city?</h2>
+  <p class="inshort"><b>In short:</b> only briefly. Zone crashes fell 3% in Jan–Sep 2025 (the rest of NYC fell 1.5%), then returned to the
+  2024 level in 2026 while the rest of the city kept falling.</p>
+  <p class="hint">switch between crashes, injuries and deaths; untick the box to see raw monthly values instead of a 3-month window.</p>
+  <div class="chart-title">Crashes relative to the same month of 2024 (left) and Jan–Sep totals by year (right)</div>
+  <div class="viz" id="q7-viz"></div>
+  <p class="viz-caption">Data: NYPD Motor Vehicle Collisions, monthly by area, Jan 2023 – Sep 2026 (<code>q7_monthly_by_area.csv</code>).
+    Below 100 means fewer than in 2024.</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>Both charts divide by 2024 so the three areas share one scale even though the rest of the city has ten times more crashes. Inside the
+    zone, crashes in Jan–Sep 2025 were <b>3% lower</b> than in 2024 (5,212 vs. 5,378) and injuries 3% lower, against −1.5% for the rest of NYC.
+    In Jan–Sep 2026 the zone was back at its 2024 level (5,387 crashes; injuries 5% <i>above</i> 2024) while the rest of NYC was 4% below.
+    The adjacent ring was above its 2024 level in both years (+6% in 2025, +5% in 2026). Deaths are small numbers (10–18 in Jan–Sep of each year in the zone)
+    and too noisy to compare.</p>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>No lasting safety gain is visible. Crashes and injuries in the zone dipped slightly in the toll's first year, by about as much as in
+    the rest of the city, and in 2026 the zone did worse than the rest of NYC. Whatever effect fewer vehicles had on safety is too small to
+    stand out from ordinary year-to-year variation in these data.</p>
+  </div>
+  <details class="code" data-src="js/q7.js"><summary>Show the D3 code (js/q7.js)</summary><pre><code></code></pre></details>
+</section>
+
+<!-- ============================== PART 5 ============================== -->
+<div class="chapter"><div class="cn">Part 5 · Question 8</div><h2>Putting it together</h2>
+  <p>The last view puts four outcomes from Q4–Q7 side by side for every neighborhood in or near the zone.</p></div>
+
+<section class="q" id="q8">
+  <div class="qnum">Question 8</div>
+  <h2 class="question">Putting everything together, which areas gained the most and which carried the costs?</h2>
+  <p class="inshort"><b>In short:</b> the clearest pattern is by outcome, not by place: subway use rose almost everywhere, Citi Bike fell almost
+  everywhere, speed rose only inside the zone. Safety is what separates neighborhoods.</p>
+  <p class="hint">click a column header to sort by that outcome and color the map with it; filter by borough; hover a row or a neighborhood.</p>
+  <div class="chart-title">Neighborhood scorecard: blue = moved in the direction the policy was argued for, red = the opposite</div>
+  <div class="viz" id="q8-viz"></div>
+  <p class="viz-caption">Data: <code>q8_nta_summary.csv</code>, joined from the Q4–Q7 outputs. Each column has its own color scale and unit; hatched =
+    no data. Speed is one value per area repeated for each neighborhood, so that column is much coarser than the others.</p>
+  <div class="desc">
+    <h3>What the visualization shows</h3>
+    <p>One row per neighborhood inside the zone or within 2 km, one column per outcome, each signed so that blue means fewer crashes, more
+    subway or Citi Bike use, or higher speed. Subway use went up almost everywhere (+4% to +22%), Citi Bike trips into the zone went down
+    almost everywhere, and speed improved inside the zone (+0.27 mph) but not in the ring (−0.14 mph).</p>
+    <ul>
+      <li><b>Mostly improving:</b> Lower East Side, Tribeca–Civic Center, Gramercy and Chelsea–Hudson Yards inside the zone (11–19% fewer
+        crashes plus more subway use and faster taxis), and Queensbridge–Ravenswood, Greenpoint, South Williamsburg and Upper West
+        Side–Lincoln Square outside it (12–21% fewer crashes and 4–22% more subway entries).</li>
+      <li><b>Mostly worsening:</b> Central Park, Brooklyn Heights, the Brooklyn Navy Yard and Downtown Brooklyn–DUMBO, all in the adjacent
+        ring (12–26% more crashes, fewer Citi Bike trips into the zone, slightly slower taxis). Inside the zone, Stuyvesant Town, the East
+        Village and Greenwich Village also had 16–27% more crashes even though traffic there got faster.</li>
+    </ul>
+  </div>
+  <div class="answer">
+    <h3>Answer</h3>
+    <p>Neighborhoods inside the zone on the Lower East Side, in Tribeca, Gramercy and Chelsea gained the most: 11–19% fewer crashes, more subway use and faster taxis (their Citi Bike trips fell, as almost
+    everywhere). The places that
+    look worse off are mostly in the ring just outside the zone in Brooklyn (Brooklyn Heights, the Navy Yard, Downtown Brooklyn) and around
+    Central Park, chiefly because of more crashes. We do not read this as a list of winners and losers created by the toll: these are
+    one-year differences in neighborhoods that differ in many other ways, and several have only a few hundred crashes a year.</p>
+  </div>
+  <details class="more"><summary>What we mean by “benefit”</summary>
+    <p>Blue means the number moved in the direction the policy was argued for. That is our interpretation, not something in the data, and it
+    is debatable for the transit columns: more subway entries may mean residents switched from driving, or simply that more people live and
+    travel there now. The columns are not comparable to each other, which is why each has its own scale, and nothing here shows that the toll
+    <i>caused</i> any change.</p>
+  </details>
+  <details class="code" data-src="js/q8.js"><summary>Show the D3 code (js/q8.js)</summary><pre><code></code></pre></details>
+</section>
+
+<section class="q" id="conclusion">
+  <h2>Conclusion</h2>
+  <p>Taken together, the public data show a toll that changed traffic <b>modestly, and mostly where it applies</b>. About half a million
+  vehicles still enter the zone each weekday, but fewer private cars and trucks do so than a year earlier, and the two tunnels we can follow
+  from before the toll carried 1–3% fewer vehicles in 2025. Taxi speeds inside the zone rose by about a quarter of a mile per hour,
+  reversing a multi-year slowdown, while the rest of the city did not speed up. We found no sign of a growing shift onto the untolled
+  FDR Drive and West Side Highway, and no general worsening in the neighborhoods just outside the zone.</p>
+  <p>Other hoped-for effects are not visible in these data. Crashes inside the zone dipped in 2025 by about as much as in the rest of the
+  city and were back at their 2024 level in 2026. Subway trips into the zone rose, but subway ridership rose just as much everywhere, and
+  Citi Bike trips into the zone fell. Where neighborhoods differ, the difference is mostly in crashes, which are small, noisy counts at that
+  scale.</p>
+  <p>All of these are associations. Return-to-office trends, weather, construction and fare changes overlap with the toll, and the zone
+  entry counts start on toll day, so most of our before/after evidence rests on two tunnels and taxi speeds. Settling cause and effect
+  would need pre-toll counts at every entry point, all-vehicle speeds beyond August 2025, and a comparison city or a longer post-toll period.
+  The toll is scheduled to rise to $12 in 2028, which will give a second change to measure the same way.</p>
+</section>
+
+<!-- ============================== back matter ============================== -->
+<section class="q" id="limits">
+  <h2>Data gaps and limitations</h2>
+  <ul>
+    <li><b>Correlation, not causation.</b> Return-to-office trends, weather, construction and fare changes all coincide with 2025.</li>
+    <li><b>No pre-toll baseline</b> in the zone entry or excluded-roadway counts; the before/after views rely on two tunnels (Q2) and taxi speeds (Q4).</li>
+    <li><b>Speeds</b> come from taxi/FHV trips, are monthly with no peak/off-peak split, and the published series ends in August 2025.</li>
+    <li><b>Zone outline</b> on the maps is hand-digitized (about 100 m accuracy) and entry-point locations are approximate. We kept this
+      outline rather than switching to the official MTA geofence so that every result stays consistent with the processed tables from
+      Milestone 2; the two outlines differ only in a strip of about 100 m. For the Q6 subway table we checked that the result is identical
+      under both; crashes and Citi Bike docks within that strip could be assigned to a different area, which would shift the Q5, Q7 and Q8
+      counts slightly.</li>
+    <li><b>Crashes</b> without coordinates (about 6%) are dropped; deaths are small counts and noisy.</li>
+    <li><b>Citi Bike and subway origin–destination</b> comparisons use one month (October) in each year.</li>
+    <li><b>Data snapshot.</b> Tables were extracted on Nov 2, 2026; the MTA revises recent weeks after publication (see Q2).</li>
+  </ul>
+</section>
+
+<section class="q" id="changes">
+  <h2>What changed since Milestone 3</h2>
+  <ul>
+    <li><b>Narrative and structure.</b> Added an introduction, an “eight answers at a glance” overview, five chapter dividers, an “In short”
+      line and a separate <b>Answer</b> for every question. Detailed methods (overlap checks, class mapping, data cleaning) moved into
+      collapsible “Methods and caveats” panels so the main text stays short.</li>
+    <li><b>Data and conclusion sections.</b> Added a Data section listing every source with links and coverage, and a Conclusion that draws
+      the eight answers together.</li>
+    <li><b>Q2 data issue resolved.</b> The two weeks flagged “under review” in Milestone 3 were preliminary data. We re-queried the live MTA
+      source on Nov 30, 2026, found they had been revised to a normal peak/overnight split (table in Q2), and removed them from the chart.</li>
+    <li><b>Table view for every chart.</b> Each visualization now has a sortable “Data table” panel with the exact values drawn and
+      a link to download the CSV (accessibility, and easier checking).</li>
+    <li><b>Keyboard and touch access.</b> Every click-only interaction now has a menu alternative (Q1 entry point, Q3 entry point, Q6 flow origin);
+      toggle buttons announce their state (<code>aria-pressed</code>); added visible focus outlines and a skip link.</li>
+    <li><b>Responsive layout.</b> Wide charts keep a readable size on phones and scroll sideways; the navigation bar scrolls, highlights the
+      current section and shows reading progress; tooltips hide on scroll for touch devices; a print stylesheet produces the PDF version.</li>
+    <li><b>Titles and labels.</b> Every chart now has a title and a “How to use” line; captions were shortened; the Q3 reference-line label
+      no longer overlaps the line.</li>
+    <li><b>Numbers re-verified.</b> Every number in the text was recomputed from the processed CSVs. This tightened a few statements: the Q3
+      monthly share range is 11.0–12.4%, 2026 subway growth is 11–13% by area, and the Q4 2024 baseline is stated as Jan–Aug (8.7 mph; the
+      full-year 2024 average is 8.5 mph).</li>
+    <li><b>Testing.</b> Automated test in Chrome at desktop (1440 px), laptop (1024 px), tablet (768 px) and phone (390 px) widths: every
+      button, menu and data table exercised, no console errors and no sideways page scroll. The page has not been tested in Firefox or Safari;
+      it uses only standard D3 v7, SVG and CSS features.</li>
+    <li><b>Not changed:</b> the domain questions, datasets and processed tables from Milestone 2 (Pipeline B). Milestone 2 and Milestone 3 are
+      kept unchanged in <code>report/</code> and <code>milestone3/</code>.</li>
+  </ul>
+</section>
+
+<section class="q" id="team">
+  <h2>Division of responsibilities</h2>
+  <p>All three members, <b>Praneeth Yashovardhan Kadem (pk3206)</b>, <b>Bhavana Peruri (bp2847)</b> and
+  <b>Likhith Vardhan Goruputi (lvg8030)</b>, contributed equally to every part of the project: choosing the questions and datasets,
+  building the data pipelines, sketching and implementing the visualizations, verifying the results, and writing the report.</p>
+</section>
+
+<section class="q" id="ai">
+  <h2>AI use statement</h2>
+  <div class="ai">
+    <p>Per the course AI policy, this is where and how we used AI in Milestone 4. The same statement is in <code>milestone4/README.md</code> and
+    the repository <code>README.md</code> (section “AI use”), together with the statements for earlier milestones.</p>
+    <ul>
+      <li><b>Model and tool:</b> Claude Opus 5.5 (Anthropic), used through the Claude app with its agent tools (it could read our repository,
+        run Python and a headless browser, and edit files that we then reviewed and committed).</li>
+      <li><b>Coding:</b> Claude made the Milestone 4 changes to the D3 code (data-table views, menus for keyboard access, ARIA states, removal
+        of the two preliminary Q2 weeks), the new page structure and CSS (overview cards, chapters, scrollspy navigation, mobile and print
+        styles), and wrote and ran the automated Chrome test and screenshot scripts. The Milestone 3 chart code it builds on was also first drafted by Claude.</li>
+      <li><b>Data checking:</b> Claude queried the MTA's public dataset to check the two flagged Q2 weeks and recomputed every number quoted on
+        this page from our processed CSVs.</li>
+      <li><b>Writing:</b> Claude drafted the introduction, the “In short” lines, the Answer paragraphs and the “What changed” list from our
+        Milestone 3 text and the recomputed numbers. We reviewed every number and edited the wording.</li>
+      <li><b>Not AI:</b> the topic, the eight questions and the order they are told in, the choice of datasets and processing rules (Milestones
+        1–2), the hand-drawn sketches, and the interpretation decisions (treating every result as an association, not a causal effect).</li>
+      <li><b>Split of work:</b> for Milestone 4, most of the code and first-draft text came from Claude; the team's work was deciding what to
+        change, reviewing and correcting the drafts, verifying the results, testing the page and writing the final wording.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Team cyro · Milestone 4 (final) · Earlier milestones: <a href="../milestone3/">Milestone 3 page</a> ·
+  <a href="../report/Team_cyro_Milestone2.pdf">Milestone 2 report</a></footer>
+</main>
+
+<script src="../milestone3/vendor/d3.v7.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/q1.js"></script>
+<script src="js/q2.js"></script>
+<script src="js/q3.js"></script>
+<script src="js/q4.js"></script>
+<script src="js/q5.js"></script>
+<script src="js/q6.js"></script>
+<script src="js/q7.js"></script>
+<script src="js/q8.js"></script>
+<script>
+  // "Show the D3 code" panels: load each chart's source file the first time the panel is opened
+  document.querySelectorAll("details.code").forEach(det => {
+    det.addEventListener("toggle", async () => {
+      const code = det.querySelector("code");
+      if (!det.open || code.dataset.loaded) return;
+      code.textContent = "Loading…";
+      try {
+        code.textContent = await (await fetch(det.dataset.src)).text();
+        code.dataset.loaded = 1;
+      } catch (e) { code.textContent = "Could not load " + det.dataset.src + " – open it from the repository."; }
+    });
+  });
+
+  // Navigation: highlight the section in view and show reading progress
+  (function () {
+    const links = [...document.querySelectorAll("nav a")];
+    const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const bar = document.getElementById("progress");
+    let ticking = false;
+    function onScroll() {
+      const y = window.scrollY + 90;
+      let cur = targets[0];
+      targets.forEach(t => { if (t.offsetTop <= y) cur = t; });
+      links.forEach(a => {
+        const on = a.getAttribute("href") === "#" + cur.id;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? 100 * window.scrollY / h : 0) + "%";
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  })();
+
+  // Print / PDF: open the methods panels so their content is included
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details.more").forEach(d => d.open = true));
+</script>
+</body>
+</html>

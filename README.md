@@ -14,9 +14,22 @@ transit use changed, and where.
 
 | Milestone | Where to find it |
 |---|---|
-| **Milestone 3 – D3 visualizations (current)** | **Interactive page: [`milestone3/index.html`](milestone3/index.html)** · write-up with screenshots: [`milestone3/README.md`](milestone3/README.md) |
+| **Milestone 4 – Final visualizations and report (current)** | **Interactive page: [`milestone4/index.html`](milestone4/index.html)** · report with screenshots: [`milestone4/README.md`](milestone4/README.md) · PDF: [`milestone4/Team_cyro_Milestone4.pdf`](milestone4/Team_cyro_Milestone4.pdf) |
+| Milestone 3 – D3 visualizations (submitted, unchanged) | Interactive page: [`milestone3/index.html`](milestone3/index.html) · write-up: [`milestone3/README.md`](milestone3/README.md) |
 | Milestone 2 – Data handling & sketches (submitted, unchanged) | [`report/Team_cyro_Milestone2.pdf`](report/Team_cyro_Milestone2.pdf), sketches in `sketches/`, pipelines described below |
 | Milestone 1 – Proposal | Submitted on Brightspace (topic, datasets and questions are repeated below) |
+
+### How to view the visualizations (Milestone 4, final)
+
+```bash
+git clone https://github.com/likhith2366/cyro.git
+cd cyro                       # serve from the repository root
+python3 -m http.server 8000   # any static server works
+```
+
+Open **http://localhost:8000/milestone4/** (final version). The Milestone 3 version is still at http://localhost:8000/milestone3/.
+Nothing needs to be installed: D3 v7 is bundled in `milestone3/vendor/` and used by both pages. Opening `index.html` directly from disk does not work because browsers
+block `fetch` on `file://` URLs. Details, screenshots and the full written report are in [`milestone4/README.md`](milestone4/README.md).
 
 ### Milestone 3: how to view the D3 visualizations
 
@@ -145,6 +158,25 @@ VMT to 2026-06, subway ridership to 2026-09, crashes to 2026-10-27.
 We do not use Observable notebooks at this stage. If we add any, their URLs will be listed here.
 
 ## AI use
+
+### Milestone 4
+
+Per the course AI policy, this is how AI was used for Milestone 4 (the same statement is at the end of
+[`milestone4/index.html`](milestone4/index.html) and [`milestone4/README.md`](milestone4/README.md)):
+
+- **Model and tool:** Claude Opus 5.5 (Anthropic), used through the Claude app with its agent tools (it could read our repository, run
+  Python and a headless browser, and edit files that we then reviewed and committed).
+- **Coding:** Claude made the Milestone 4 changes to the D3 code (data-table views, menus for keyboard access, ARIA states, removal of the
+  two preliminary Q2 weeks), the new page structure and CSS (overview cards, chapters, scrollspy navigation, mobile and print styles), and
+  wrote and ran the browser test and screenshot scripts.
+- **Data checking:** Claude queried the MTA's public dataset to check the two flagged Q2 weeks and recomputed every number quoted in the
+  report from our processed CSVs.
+- **Writing:** Claude drafted the introduction, the "In short" lines, the Answer paragraphs, the "What changed" list and the Milestone 4
+  README. The team reviewed every number and edited the wording.
+- **Not AI:** the topic, the questions and their order, the datasets and processing rules (Milestones 1–2), the hand-drawn sketches, and the
+  interpretation decisions (results are associations, not causal effects).
+- **Split of work:** most of the Milestone 4 code and first-draft text came from Claude; the team decided what to change, reviewed and
+  corrected the drafts, verified the results, tested the page and wrote the final wording.
 
 ### Milestone 3
 
