@@ -47,29 +47,24 @@ map boundaries in `milestone3/data/`, built by `python scripts/m3_build_geo.py`.
 
 ## What is in this repository
 
-The repository holds two data pipelines that the team built in parallel for Milestone 2. Both answer the
-same domain questions from the same public datasets; they differ in some definitions (noted below).
+All results come from one data pipeline: the Python scripts listed under [How to run](#how-to-run), with shared
+helpers in `scripts/m2_common.py`. They download the public data, aggregate it, and write the tables in
+`data/processed/` that every chart reads (a Markdown sample of each table goes to `output/samples/`).
 
-> **Pipeline B is the authoritative pipeline** for the submitted Milestone 2 report, for the Milestone 3
-> visualizations, and for the rest of the project. Everywhere we say *adjacent*, we mean within 2 km of the
-> hand-digitized zone outline, and the Q2 before/after comparison is the Manhattan-bound tunnel crossings.
-> Pipeline A is kept for reference only — it produced an earlier draft report and the Vega-Lite sketches — and
-> its tables and its 1.5 km adjacency are **not** used in Milestone 3. The Q6 subway origin–destination table
-> was first built by Pipeline A; it has been rebuilt under Pipeline B (`scripts/q6_subway_od.py` →
-> `q6_subway_od_into_zone.csv`) and is identical row for row, since no subway station lies between the two
-> zone outlines. Pipeline B also includes `scripts/q2_overlap_check.py`, which checks that the tunnel
-> crossings track zone entries over the period both feeds cover (see Q2 on the Milestone 3 page).
+- **Areas:** every location is labelled *inside the zone*, *adjacent* (outside it but within 2 km of our
+  hand-digitized zone outline) or *rest of NYC*.
+- **Before vs. after (Q2):** the zone entry counts start on toll day, so the 2024-vs-2025 comparison uses
+  Manhattan-bound crossings at the Hugh L. Carey and Queens Midtown tunnels. `scripts/q2_overlap_check.py`
+  checks that those crossings track zone entries over the period both sources cover.
+- **Sketches:** the hand-drawn Milestone 2 sketches are in `sketches/hand_drawn/`.
 
-| | Pipeline A (reference) | Pipeline B (authoritative) |
-|---|---|---|
-| Scripts | `scripts/fetch_data.py`, `process_citibike.py`, `process_data.py`, `make_sketches.py`, `build_report.py` (helpers: `scripts/common.py`) | `scripts/q1_q3_crz_entries.py`, `q2_bt_crossings.py`, `q2_overlap_check.py`, `q4_speeds.py`, `q5_q7_collisions.py`, `q6_subway.py`, `q6_subway_od.py`, `q6_citibike.py`, `q8_summary.py` (helpers: `scripts/m2_common.py`) |
-| Processed tables | `data/processed/q1_entry_point_summary.csv`, `q2_vmt_monthly.csv`, `q3_excluded_share_monthly.csv`, `q4_speeds_monthly.csv`, `q5_q7_*`, `q6_*_into_crz_*`, `q6_subway_monthly_by_area.csv`, `q8_area_scorecard.csv`, ... | `data/processed/q1_weekday_profile.csv`, `q2_weekly_by_class.csv`, `q2_bt_yoy.csv`, `q3_excluded_share.csv`, `m2_q4_speeds_monthly.csv`, `q5_nta_crash_change.csv`, `q6_subway_monthly.csv`, `q6_citibike_origins.csv`, `q7_monthly_by_area.csv`, `q8_nta_summary.csv`; samples in `output/samples/` |
-| Sketches | Vega-Lite: `sketches/*.vl.json` + PNG, viewable in `sketches/index.html` | Hand-drawn: `sketches/hand_drawn/q1_sketch.png` ... `q8_sketch.png` |
-| Adjacent area | within 1.5 km of the MTA geofence | within 2 km of a hand-digitized zone outline |
-| Pre-toll baseline for Q2 | MTA Vehicle Miles Traveled in the CBD | MTA Bridges & Tunnels crossings (Hugh L. Carey, Queens Midtown, Manhattan-bound) |
-| Citi Bike months | Feb 2024 vs Feb 2025 | Oct 2024 vs Oct 2025 |
+**Milestone 2 report (submitted):** [`report/Team_cyro_Milestone2.pdf`](report/Team_cyro_Milestone2.pdf).
 
-**Milestone 2 report (submitted):** [`report/Team_cyro_Milestone2.pdf`](report/Team_cyro_Milestone2.pdf). An earlier draft built by Pipeline A is in `report/Milestone2_Report.pdf`.
+> **Archived draft pipeline.** During Milestone 2 we also built an earlier draft pipeline (`scripts/fetch_data.py`,
+> `process_citibike.py`, `process_data.py`, `make_sketches.py`, `build_report.py`, helpers in `scripts/common.py`).
+> It used a 1.5 km adjacent ring around the official MTA geofence and produced a draft report
+> (`report/Milestone2_Report.pdf`) and the Vega-Lite sketches in `sketches/`. It is kept only as a record of
+> Milestone 2; none of its tables are used in Milestones 3 or 4.
 
 ## Domain questions
 
@@ -77,7 +72,7 @@ same domain questions from the same public datasets; they differ in some definit
 |---|----------|
 | Q1 | When and where do vehicles enter the zone on a typical weekday? |
 | Q2 | How have entries changed since the toll, by vehicle class and peak/off-peak? |
-| Q3 | Are drivers avoiding the toll via the FDR Drive / West Side Highway? |
+| Q3 | How has the share of entries on the untolled FDR Drive / West Side Highway changed since tolling began? |
 | Q4 | Is traffic in the zone faster than before, and than the rest of the city? |
 | Q5 | Did traffic or crashes get worse just outside the zone? |
 | Q6 | Did more people take the subway / Citi Bike into the zone, and from where? |
@@ -88,33 +83,33 @@ same domain questions from the same public datasets; they differ in some definit
 
 Requires Python 3.10+.
 
+You only need this to rebuild the data. The processed tables are already committed, so the visualizations
+run without it.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**Pipeline A**
+Then run the scripts in this order from the repository root (the same commands work on Windows, macOS and Linux;
+about 20–40 minutes in total, and the Citi Bike step downloads about 1 GB):
 
 ```bash
-python scripts/fetch_data.py        # downloads aggregated data into data/raw/ (about 10 minutes)
-python scripts/process_citibike.py  # downloads 2 Citi Bike months (~800 MB), keeps trips ending in the zone
-python scripts/process_data.py      # builds data/processed/*.csv
-python scripts/make_sketches.py     # builds sketches/*.vl.json, *.png, index.html
-python scripts/build_report.py      # builds report/Milestone2_Report.html (+ PDF if Edge/Chrome is installed)
+python scripts/q1_q3_crz_entries.py   # zone entries (Q1-Q3)
+python scripts/q2_bt_crossings.py     # tunnel crossings, 2024 vs 2025 (Q2)
+python scripts/q2_overlap_check.py    # checks tunnel crossings against zone entries (Q2)
+python scripts/q4_speeds.py           # taxi/FHV speeds (Q4)
+python scripts/q5_q7_collisions.py    # crashes (Q5, Q7)
+python scripts/q6_subway.py           # subway fare entries (Q6)
+python scripts/q6_subway_od.py        # subway trips into the zone by origin (Q6)
+python scripts/q6_citibike.py         # Citi Bike trips into the zone (Q6)
+python scripts/q8_summary.py          # neighborhood summary (Q8)
 ```
 
-To view the interactive sketches, run `python -m http.server` inside `sketches/` and open
-http://localhost:8000, or paste any `.vl.json` file into the [Vega editor](https://vega.github.io/editor).
-
-**Pipeline B**
-
-```bash
-bash run_all.sh                     # runs scripts/q*.py in order (20-40 min; Citi Bike step downloads ~1 GB)
-```
-
-Each script writes a CSV to `data/processed/` and a Markdown sample to `output/samples/`.
-A free Socrata app token (`export SOCRATA_APP_TOKEN=...`) avoids rate limits.
+On macOS or Linux, `bash run_all.sh` runs the same list. A free Socrata app token avoids rate limits: set
+`SOCRATA_APP_TOKEN` before running (`export SOCRATA_APP_TOKEN=...` on macOS/Linux,
+`$env:SOCRATA_APP_TOKEN="..."` in Windows PowerShell).
 
 `data/raw/` is not committed (it is large and can be regenerated). `data/processed/` is committed.
 
@@ -126,25 +121,23 @@ aggregation (`$select`, `$group`, `within_polygon`) so only small summaries are 
 | Dataset | Publisher | URL | Used for |
 |---------|-----------|-----|----------|
 | MTA Congestion Relief Zone Vehicle Entries: Beginning 2025 | NY State Open Data | https://data.ny.gov/d/t6yz-b64h | Q1, Q2, Q3 |
-| MTA Vehicle Miles Traveled in the CBD: Beginning 2024 | NY State Open Data | https://data.ny.gov/d/jbxx-kxff | Q2 baseline (A) |
-| MTA Bridges and Tunnels Hourly Crossings | NY State Open Data | https://data.ny.gov/d/ebfx-2m7v | Q2 baseline (B) |
-| MTA CBD Taxi and For-Hire Vehicle Speeds: Beginning October 2019 | NY State Open Data | https://data.ny.gov/d/6p29-6xqn | Q4, Q8 |
-| MTA CBD Geofence (zone outline) | NY State Open Data | https://data.ny.gov/d/srxy-5nxn | maps, area assignment (A) |
+| MTA Bridges and Tunnels Hourly Crossings | NY State Open Data | https://data.ny.gov/d/ebfx-2m7v | Q2 before/after |
+| MTA CBD Taxi and For-Hire Vehicle Speeds: Beginning October 2019 | NY State Open Data | https://data.ny.gov/d/6p29-6xqn | Q4, Q5, Q8 |
 | MTA Subway Hourly Ridership: 2020-2024 | NY State Open Data | https://data.ny.gov/d/wujg-7c2s | Q6, Q8 |
 | MTA Subway Hourly Ridership: Beginning 2025 | NY State Open Data | https://data.ny.gov/d/5wq4-mkjj | Q6, Q8 |
-| MTA Subway Origin-Destination Ridership Estimate: 2024 | NY State Open Data | https://data.ny.gov/d/jsu2-fbtj | Q6 (A) |
-| MTA Subway Origin-Destination Ridership Estimate: 2025 | NY State Open Data | https://data.ny.gov/d/y2qv-fytt | Q6 (A) |
+| MTA Subway Origin-Destination Ridership Estimate: 2024 | NY State Open Data | https://data.ny.gov/d/jsu2-fbtj | Q6 |
+| MTA Subway Origin-Destination Ridership Estimate: 2025 | NY State Open Data | https://data.ny.gov/d/y2qv-fytt | Q6 |
 | Motor Vehicle Collisions - Crashes | NYC Open Data (NYPD) | https://data.cityofnewyork.us/d/h9gi-nx95 | Q5, Q7, Q8 |
 | 2020 Neighborhood Tabulation Areas (NTAs) | NYC Open Data (DCP) | https://data.cityofnewyork.us/d/9nt8-h7nd | maps, neighborhood joins |
 | Citi Bike System Data (monthly trip files) | Citi Bike / Lyft | https://citibikenyc.com/system-data (files at https://s3.amazonaws.com/tripdata/) | Q6 |
-| TLC Trip Record Data (deferred) | NYC TLC | https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page | not yet used |
 
 Data was retrieved on 2026-11-02. Coverage at that time: CRZ entries to 2026-10-24, speeds to 2025-08,
-VMT to 2026-06, subway ridership to 2026-09, crashes to 2026-10-27.
+subway ridership to 2026-09, crashes to 2026-10-27. (The archived draft pipeline also used MTA Vehicle Miles
+Traveled in the CBD, https://data.ny.gov/d/jbxx-kxff, and the MTA CBD Geofence, https://data.ny.gov/d/srxy-5nxn.)
 
 ## Key processing decisions
 
-- **Areas.** Points are assigned to inside the zone, adjacent, or rest of NYC (definitions per pipeline above).
+- **Areas.** Points are assigned to inside the zone, adjacent (within 2 km of the zone outline), or rest of NYC.
 - **Peak / off-peak.** Weekdays 5 a.m.-9 p.m. and weekends 9 a.m.-9 p.m. are peak (the toll schedule).
 - **Seasonality.** Comparisons use the same calendar months in each year; partial months are dropped.
 - **Cleaning.** Crashes without valid coordinates are dropped (about 6%); Citi Bike trips without

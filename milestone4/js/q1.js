@@ -25,14 +25,17 @@
 
   const val = d => metric === "total" ? d.tolled + d.excluded : d[metric];
 
-  const W = 900, H = 470;
-  const M = { top: 40, right: 190, bottom: 36, left: 190 };
+  const W = 900, H = 482;
+  const M = { top: 52, right: 190, bottom: 36, left: 190 };  // top leaves room for the colour legend's tick labels
   const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
   const svg = makeSvg(root, W, H).attr("aria-label", "Heatmap of average weekday entries by entry point and hour");
   const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
   const gx = g.append("g").attr("transform", `translate(0,${ih})`);
   const gy = g.append("g");
   const cells = g.append("g");
+  // one outline around the whole selected row (drawn above the cells, ignores the mouse)
+  const rowBox = g.append("rect").attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 2)
+    .attr("rx", 3).attr("pointer-events", "none");
   const bars = g.append("g").attr("transform", `translate(${iw + 14},0)`);
   const barAxis = bars.append("g");
   const legendG = svg.append("g");
@@ -87,8 +90,9 @@
       .transition().duration(500)
       .attr("x", d => x(d.hour)).attr("y", d => y(d.entry))
       .attr("width", x.bandwidth()).attr("height", y.bandwidth())
-      .attr("fill", d => val(d) === 0 ? C.neutral : color(val(d)))
-      .attr("stroke", d => d.entry === selected ? C.ink : "none").attr("stroke-width", 1);
+      .attr("fill", d => val(d) === 0 ? C.neutral : color(val(d)));
+    rowBox.transition().duration(500)
+      .attr("x", -2).attr("y", y(selected) - 2).attr("width", iw + 4).attr("height", y.bandwidth() + 4);
 
     // marginal bars
     const bx = d3.scaleLinear().domain([0, d3.max(totals.values()) || 1]).range([0, M.right - 70]);

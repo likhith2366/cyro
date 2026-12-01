@@ -48,7 +48,7 @@
       <div class="ga">≈496,000 tolled entries a weekday; East 60th St is busiest; peak at 8 a.m.<span class="verdict v-info">pattern</span></div></a>
     <a href="#q2"><div class="gq">Q2 · CHANGE</div><div class="gt">How have entries changed since the toll?</div>
       <div class="ga">Still falling in year two: cars −8% at peak, trucks −25%, taxis flat.<span class="verdict v-yes">down</span></div></a>
-    <a href="#q3"><div class="gq">Q3 · AVOIDANCE</div><div class="gt">Are drivers shifting to the untolled FDR / West Side Hwy?</div>
+    <a href="#q3"><div class="gq">Q3 · UNTOLLED ROADS</div><div class="gt">Has the share of entries on the untolled FDR / West Side Hwy changed?</div>
       <div class="ga">No growth: the untolled share has stayed between 11% and 12.4% a month since toll day.<span class="verdict v-no">no sign</span></div></a>
     <a href="#q4"><div class="gq">Q4 · SPEED</div><div class="gt">Is traffic in the zone faster?</div>
       <div class="ga">Slightly: +0.27 mph (+3%), reversing a multi-year slowdown, while the rest of NYC slowed.<span class="verdict v-yes">modest</span></div></a>
@@ -71,8 +71,8 @@
 
 <section class="q" id="data">
   <h2>Data</h2>
-  <p>All data is public. We downloaded it through the Socrata API, aggregated it with Python scripts in <code>scripts/</code> (Pipeline B,
-  run with <code>run_all.sh</code>), and every chart on this page reads the resulting tables in <code>data/processed/</code>. The tables
+  <p>All data is public. We downloaded it through the Socrata API, aggregated it with Python scripts in <code>scripts/</code> (Pipeline B;
+  the commands to rerun it are in the repository README), and every chart on this page reads the resulting tables in <code>data/processed/</code>. The tables
   were extracted on <b>November 2, 2026</b>.</p>
   <table class="simple">
     <tr><th>Dataset</th><th>Publisher</th><th>Coverage used</th><th>Used in</th></tr>
@@ -108,7 +108,9 @@
   <h2 class="question">When and where do vehicles enter the zone on a typical weekday, and which entry points are the busiest?</h2>
   <p class="inshort"><b>In short:</b> about 496,000 tolled entries a weekday, with East 60th St alone taking 15%. Entries build from a 2 a.m.
   low to an 8 a.m. peak and stay high until evening.</p>
-  <p class="hint">click a row or bar (or use the “Profile for” menu) to see that entry point's hourly profile below; switch between tolled and untolled entries with the buttons.</p>
+  <p class="hint">click any row of the heatmap, its bar on the right, or pick from the “Profile for” menu. The row is outlined and the
+  line chart below the heatmap shows that entry point's hour-by-hour traffic against the average of all twelve. The buttons switch between
+  tolled and untolled entries.</p>
   <div class="chart-title">Average weekday entries by entry point and hour</div>
   <p class="scroll-hint">← Scroll the chart sideways →</p>
   <div class="viz" id="q1-viz"></div>
@@ -202,7 +204,7 @@
 
 <section class="q" id="q3">
   <div class="qnum">Question 3</div>
-  <h2 class="question">Are drivers avoiding the toll by using the FDR Drive and the West Side Highway instead?</h2>
+  <h2 class="question">How has the share of entries recorded on the untolled FDR Drive and West Side Highway changed since tolling began?</h2>
   <p class="inshort"><b>In short:</b> there is no sign of growing use of the untolled roads. About 11.6% of all entries are on them, and that
   share in October 2026 (11.4%) was about the same as in January 2025 (11.5%).</p>
   <p class="hint">click a circle on the map (or use the menu) to show that entry point's trend; click it again to go back to all twelve.</p>
@@ -220,13 +222,13 @@
   </div>
   <div class="answer">
     <h3>Answer</h3>
-    <p>We find no evidence that untolled-road use has grown since the toll started: if drivers were increasingly routing around the toll,
-    the orange share would climb, and it has not. The data cannot say <i>why</i> a vehicle is on the FDR (it may simply be driving up the east
+    <p>The share has not changed: untolled-road use is no larger now than in the toll's first month. If traffic were increasingly moving
+    onto the untolled roads, the orange share would climb, and it has not. The data cannot say <i>why</i> a vehicle is on the FDR (it may simply be driving up the east
     side), and because these counts start on toll day they cannot rule out a one-time shift on day one that then held steady.</p>
   </div>
   <details class="more"><summary>Methods and caveats</summary>
-    <p>The question as registered in our proposal asks about avoidance, which is a motive. The data can only answer the narrower question of
-    how much traffic is recorded on the untolled roadways and whether that is changing. Partial weeks (under 80% of the median weekly volume)
+    <p>We reworded this question after the Milestone 3 feedback. Our proposal asked whether drivers were <i>avoiding</i> the toll, which is a
+    motive; the data can only show how much traffic is recorded on the untolled roadways and whether that is changing. Partial weeks (under 80% of the median weekly volume)
     are dropped from the line chart. Overlapping entry points near 60th Street are nudged apart on the map, with a leader line to their true location.</p>
   </details>
   <details class="code" data-src="js/q3.js"><summary>Show the D3 code (js/q3.js)</summary><pre><code></code></pre></details>
@@ -482,6 +484,10 @@
       toggle buttons announce their state (<code>aria-pressed</code>); added visible focus outlines and a skip link.</li>
     <li><b>Responsive layout.</b> Wide charts keep a readable size on phones and scroll sideways; the navigation bar scrolls, highlights the
       current section and shows reading progress; tooltips hide on scroll for touch devices; a print stylesheet produces the PDF version.</li>
+    <li><b>Milestone 3 feedback.</b> Q3 is reworded from “Are drivers avoiding the toll…?” to the question the data can answer: how the
+      share of entries on the untolled roads has changed. In Q1 the selected entry point is now outlined as one row instead of cell by cell,
+      with a clearer instruction above the chart. The repository README now presents Pipeline B as the only pipeline (Pipeline A is
+      archived) and lists plain Python commands that also work on Windows.</li>
     <li><b>Titles and labels.</b> Every chart now has a title and a “How to use” line; captions were shortened; the Q3 reference-line label
       no longer overlaps the line.</li>
     <li><b>Numbers re-verified.</b> Every number in the text was recomputed from the processed CSVs. This tightened a few statements: the Q3

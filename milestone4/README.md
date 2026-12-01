@@ -58,7 +58,7 @@ rest of the city, and we describe differences as associations, not proof that th
 
 ## Data
 
-All data is public. We downloaded it through the Socrata API, aggregated it with Python scripts in `scripts/` (Pipeline B, run with `run_all.sh`), and every chart reads the resulting tables in `data/processed/`. The tables were extracted on **November 2, 2026**.
+All data is public. We downloaded it through the Socrata API, aggregated it with Python scripts in `scripts/` (Pipeline B; the commands to rerun it are in the repository [README](../README.md#how-to-run)), and every chart reads the resulting tables in `data/processed/`. The tables were extracted on **November 2, 2026**.
 
 | Dataset | Publisher | Coverage used | Used in |
 |---|---|---|---|
@@ -149,7 +149,7 @@ We therefore end the chart at the week of Sep 27, 2026. The comparison also show
 
 </details>
 
-## Q3. Are drivers avoiding the toll by using the FDR Drive and the West Side Highway instead?
+## Q3. How has the share of entries recorded on the untolled FDR Drive and West Side Highway changed since tolling began?
 
 > **In short:** there is no sign of growing use of the untolled roads. About 11.6% of all entries are on them, and that share in October 2026 (11.4%) was about the same as in January 2025 (11.5%).
 
@@ -169,11 +169,11 @@ For all entry points together the monthly share moves between 11.0% and 12.4%, w
 
 ### Answer
 
-We find no evidence that untolled-road use has grown since the toll started: if drivers were increasingly routing around the toll, the orange share would climb, and it has not. The data cannot say *why* a vehicle is on the FDR (it may simply be driving up the east side), and because these counts start on toll day they cannot rule out a one-time shift on day one that then held steady.
+The share has not changed: untolled-road use is no larger now than in the toll's first month. If traffic were increasingly moving onto the untolled roads, the orange share would climb, and it has not. The data cannot say *why* a vehicle is on the FDR (it may simply be driving up the east side), and because these counts start on toll day they cannot rule out a one-time shift on day one that then held steady.
 
 <details><summary>Methods and caveats</summary>
 
-The question as registered in our proposal asks about avoidance, which is a motive. The data can only answer the narrower question of how much traffic is recorded on the untolled roadways and whether that is changing. Partial weeks (under 80% of the median weekly volume) are dropped from the line chart. Overlapping entry points near 60th Street are nudged apart on the map, with a leader line to their true location.
+We reworded this question after the Milestone 3 feedback. Our proposal asked whether drivers were *avoiding* the toll, which is a motive; the data can only show how much traffic is recorded on the untolled roadways and whether that is changing. Partial weeks (under 80% of the median weekly volume) are dropped from the line chart. Overlapping entry points near 60th Street are nudged apart on the map, with a leader line to their true location.
 
 </details>
 
@@ -358,6 +358,10 @@ All of these are associations. Return-to-office trends, weather, construction an
   toggle buttons announce their state (`aria-pressed`); visible focus outlines and a skip link were added.
 - **Responsive layout.** Wide charts keep a readable size on phones and scroll sideways; the navigation bar scrolls, highlights the current
   section and shows reading progress; tooltips hide on scroll on touch devices; a print stylesheet produces the PDF version.
+- **Milestone 3 feedback.** Q3 is reworded from "Are drivers avoiding the toll…?" to the question the data can answer: how the share of
+  entries on the untolled roads has changed. In Q1 the selected entry point is now outlined as one row instead of cell by cell, with a
+  clearer instruction above the chart. The repository README now presents Pipeline B as the only pipeline (Pipeline A is archived) and
+  lists plain Python commands that also work on Windows.
 - **Titles and labels.** Every chart now has a title and a "How to use" line; captions were shortened; the Q3 reference-line label no
   longer overlaps the line.
 - **Numbers re-verified.** Every number in the text was recomputed from the processed CSVs. This tightened a few statements: the Q3
