@@ -1,4 +1,4 @@
-# Milestone 4: Final D3 Visualizations and Report
+# Final Report (Milestone 4): D3 Visualizations, Findings and Recommendations
 
 **Team cyro (Team 3)**, CS-GY 6313 B Information Visualization, Fall 2026
 Praneeth Yashovardhan Kadem (pk3206) · Bhavana Peruri (bp2847) · Likhith Vardhan Goruputi (lvg8030)
@@ -330,6 +330,25 @@ Other hoped-for effects are not visible in these data. Crashes inside the zone d
 
 All of these are associations. Return-to-office trends, weather, construction and fare changes overlap with the toll, and the zone entry counts start on toll day, so most of our before/after evidence rests on two tunnels and taxi speeds. Settling cause and effect would need pre-toll counts at every entry point, all-vehicle speeds beyond August 2025, and a comparison city or a longer post-toll period. The toll is scheduled to rise to $12 in 2028, which will give a second change to measure the same way.
 
+## Recommendations
+
+These follow from what the data do and do not show. Because every finding is an association, they are about **where to look and what to
+measure next**, not verdicts on the toll itself.
+
+1. **Do not treat the toll as a safety measure on its own (Q7, Q8).** Crashes in the zone fell only briefly and were back at the 2024 level
+   in 2026. If safer streets are a goal, they need street design and enforcement inside the zone, starting with the neighborhoods where
+   crashes rose (Stuyvesant Town, the East Village, Greenwich Village).
+2. **Watch the ring just outside the zone at the neighborhood level (Q5, Q8).** The ring as a whole did not get worse, but Central Park,
+   Brooklyn Heights, the Brooklyn Navy Yard and Downtown Brooklyn–DUMBO had 12–26% more crashes. These are small counts, so the right
+   response is closer monitoring there before concluding anything.
+3. **No case yet for tolling the FDR Drive or West Side Highway to stop avoidance (Q3).** The untolled share has stayed at 11–12.4% since
+   toll day. It is worth re-checking after the 2028 rise to $12, when the incentive to avoid the toll grows.
+4. **Look beyond the toll for cycling (Q6).** Citi Bike trips into the zone fell 7%, so the toll has not pushed people onto bikes. Pricing,
+   dock capacity and weather are more likely levers than the toll.
+5. **Publish the data needed to measure cause and effect (Q2, Q4).** The MTA could release pre-toll counts for all twelve entry points and
+   extend the speed series past August 2025, including all vehicles and a peak/off-peak split. With those, the 2028 increase could be
+   evaluated properly, using this report's method as a template.
+
 ## Data gaps and limitations
 
 - **Correlation, not causation.** Return-to-office trends, weather, construction and fare changes all coincide with 2025.
@@ -344,6 +363,11 @@ All of these are associations. Return-to-office trends, weather, construction an
 - **Data snapshot.** Tables were extracted on Nov 2, 2026; the MTA revises recent weeks after publication (see Q2).
 
 ## What changed since Milestone 3
+
+**Final submission (Dec 7, 2026).** Added the [Recommendations](#recommendations) section and relabelled this report as final. Nothing
+else changed: the charts, numbers and data are the same as in Milestone 4.
+
+**Milestone 4 (Nov 30, 2026):**
 
 - **Narrative and structure.** Added an introduction, an "eight answers at a glance" overview, five chapter dividers, an "In short" line
   and a separate **Answer** for every question. Detailed methods (overlap checks, class mapping, data cleaning) moved into collapsible
@@ -396,6 +420,9 @@ All three of us chose the topic, the eight questions and the datasets together, 
 **Likhith Vardhan Goruputi (lvg8030)** led the vehicle-entry questions (Q1–Q3): the entry-point heatmap, the vehicle-class trends and the untolled-roadway view. He built the early data pipeline and Vega-Lite sketches (Pipeline A), handled the response to the Milestone 2 feedback (choosing the final pipeline, the tunnel comparison check and the rebuilt subway table), and put together the final report: the Data and Conclusion sections, the README files, the PDF and the repository.
 
 ## AI use statement
+
+**Final submission:** Claude (Claude Opus 5.5, through the Claude app) drafted the Recommendations section from our findings and
+re-exported the page to PDF. The team reviewed and edited the recommendations before submitting.
 
 Per the course AI policy, this is where and how we used AI in Milestone 4. The same statement is at the end of
 [`milestone4/index.html`](index.html) and in the repository [`README.md`](../README.md) (section "AI use"), together with the statements

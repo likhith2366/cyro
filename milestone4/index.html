@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Congestion Pricing in NYC: What Changed After the Toll? · Team cyro · Milestone 4</title>
+<title>Congestion Pricing in NYC: What Changed After the Toll? · Team cyro · Final report</title>
 <meta name="description" content="Interactive D3 report on New York City's congestion pricing toll: traffic, speed, safety and transit before and after January 5, 2025.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232a78d6%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
@@ -16,14 +16,14 @@
     <a href="#top">Overview</a><a href="#data">Data</a>
     <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a>
     <a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a>
-    <a href="#conclusion">Conclusion</a><a href="#limits">Limits</a><a href="#changes">Changes</a><a href="#team">Team</a><a href="#ai">AI use</a>
+    <a href="#conclusion">Conclusion</a><a href="#recommendations">Recommendations</a><a href="#limits">Limits</a><a href="#changes">Changes</a><a href="#team">Team</a><a href="#ai">AI use</a>
   </nav>
   <div id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="kicker">CS-GY 6313 B Information Visualization · Fall 2026 · Milestone 4</div>
+  <div class="kicker">CS-GY 6313 B Information Visualization · Fall 2026 · Final project report</div>
   <h1>Congestion Pricing in New York City: What Changed After the Toll?</h1>
   <p class="meta">
     <b>Team cyro (Team 3):</b> Praneeth Yashovardhan Kadem (pk3206), Bhavana Peruri (bp2847), Likhith Vardhan Goruputi (lvg8030) ·
@@ -450,6 +450,27 @@
   The toll is scheduled to rise to $12 in 2028, which will give a second change to measure the same way.</p>
 </section>
 
+<section class="q" id="recommendations">
+  <h2>Recommendations</h2>
+  <p>These follow from what the data do and do not show. Because every finding is an association, they are about <b>where to look and what to
+  measure next</b>, not verdicts on the toll itself.</p>
+  <ol class="recs">
+    <li><b>Do not treat the toll as a safety measure on its own (Q7, Q8).</b> Crashes in the zone fell only briefly and were back at the 2024
+      level in 2026. If safer streets are a goal, they need street design and enforcement inside the zone, starting with the neighborhoods where
+      crashes rose (Stuyvesant Town, the East Village, Greenwich Village).</li>
+    <li><b>Watch the ring just outside the zone at the neighborhood level (Q5, Q8).</b> The ring as a whole did not get worse, but Central Park,
+      Brooklyn Heights, the Brooklyn Navy Yard and Downtown Brooklyn–DUMBO had 12–26% more crashes. These are small counts, so the right
+      response is closer monitoring there before concluding anything.</li>
+    <li><b>No case yet for tolling the FDR Drive or West Side Highway to stop avoidance (Q3).</b> The untolled share has stayed at 11–12.4% since
+      toll day. It is worth re-checking after the 2028 rise to $12, when the incentive to avoid the toll grows.</li>
+    <li><b>Look beyond the toll for cycling (Q6).</b> Citi Bike trips into the zone fell 7%, so the toll has not pushed people onto bikes.
+      Pricing, dock capacity and weather are more likely levers than the toll.</li>
+    <li><b>Publish the data needed to measure cause and effect (Q2, Q4).</b> The MTA could release pre-toll counts for all twelve entry points and
+      extend the speed series past August 2025, including all vehicles and a peak/off-peak split. With those, the 2028 increase could be
+      evaluated properly, using this page's method as a template.</li>
+  </ol>
+</section>
+
 <!-- ============================== back matter ============================== -->
 <section class="q" id="limits">
   <h2>Data gaps and limitations</h2>
@@ -470,6 +491,10 @@
 
 <section class="q" id="changes">
   <h2>What changed since Milestone 3</h2>
+  <p><b>Final submission (Dec 7, 2026).</b> Added the <a href="#recommendations">Recommendations</a> section and relabelled this page
+  as the final report. Nothing else changed:
+  the charts, numbers and data are the same as in Milestone 4.</p>
+  <p><b>Milestone 4 (Nov 30, 2026):</b></p>
   <ul>
     <li><b>Narrative and structure.</b> Added an introduction, an “eight answers at a glance” overview, five chapter dividers, an “In short”
       line and a separate <b>Answer</b> for every question. Detailed methods (overlap checks, class mapping, data cleaning) moved into
@@ -521,6 +546,8 @@
 <section class="q" id="ai">
   <h2>AI use statement</h2>
   <div class="ai">
+    <p><b>Final submission:</b> Claude (Claude Opus 5.5, through the Claude app) drafted the Recommendations section from our findings
+    and re-exported this page to PDF. The team reviewed and edited the recommendations before submitting.</p>
     <p>Per the course AI policy, this is where and how we used AI in Milestone 4. The same statement is in <code>milestone4/README.md</code> and
     the repository <code>README.md</code> (section “AI use”), together with the statements for earlier milestones.</p>
     <ul>
@@ -542,7 +569,7 @@
   </div>
 </section>
 
-<footer>Team cyro · Milestone 4 (final) · Earlier milestones: <a href="../milestone3/">Milestone 3 page</a> ·
+<footer>Team cyro · Final report (Milestone 4 + recommendations) · Earlier milestones: <a href="../milestone3/">Milestone 3 page</a> ·
   <a href="../report/Team_cyro_Milestone2.pdf">Milestone 2 report</a></footer>
 </main>
 

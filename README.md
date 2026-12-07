@@ -14,7 +14,7 @@ transit use changed, and where.
 
 | Milestone | Where to find it |
 |---|---|
-| **Milestone 4 – Final visualizations and report (current)** | **Interactive page: [`milestone4/index.html`](milestone4/index.html)** · report with screenshots: [`milestone4/README.md`](milestone4/README.md) · PDF: [`milestone4/Team_cyro_Milestone4.pdf`](milestone4/Team_cyro_Milestone4.pdf) |
+| **Final report (Milestone 4 + recommendations)** | **Interactive page: [`milestone4/index.html`](milestone4/index.html)** · report with screenshots: [`milestone4/README.md`](milestone4/README.md) · PDF: [`milestone4/Team_cyro_Final_Report.pdf`](milestone4/Team_cyro_Final_Report.pdf) |
 | Milestone 3 – D3 visualizations (submitted, unchanged) | Interactive page: [`milestone3/index.html`](milestone3/index.html) · write-up: [`milestone3/README.md`](milestone3/README.md) |
 | Milestone 2 – Data handling & sketches (submitted, unchanged) | [`report/Team_cyro_Milestone2.pdf`](report/Team_cyro_Milestone2.pdf), sketches in `sketches/`, pipelines described below |
 | Milestone 1 – Proposal | Submitted on Brightspace (topic, datasets and questions are repeated below) |
@@ -151,6 +151,11 @@ Traveled in the CBD, https://data.ny.gov/d/jbxx-kxff, and the MTA CBD Geofence, 
 We do not use Observable notebooks at this stage. If we add any, their URLs will be listed here.
 
 ## AI use
+
+### Final submission
+
+Claude (Claude Opus 5.5, through the Claude app) drafted the Recommendations section of the final report from our findings and re-exported
+the report to PDF. The team reviewed and edited the recommendations.
 
 ### Milestone 4
 
