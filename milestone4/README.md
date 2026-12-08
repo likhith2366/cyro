@@ -26,7 +26,7 @@ Open **http://localhost:8000/milestone4/** in Chrome, Firefox, Edge or Safari.
 If GitHub Pages is turned on for the repository (Settings → Pages → Deploy from branch `main`, folder `/ (root)`), the same page is
 available at `https://likhith2366.github.io/cyro/milestone4/` with no setup at all.
 
-A PDF print of the page is in [`Team_cyro_Milestone4.pdf`](Team_cyro_Milestone4.pdf).
+A PDF print of the page is in [`Team_cyro_Final_Report.pdf`](Team_cyro_Final_Report.pdf).
 
 ## Files
 
