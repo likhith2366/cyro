@@ -15,6 +15,7 @@ transit use changed, and where.
 | Milestone | Where to find it |
 |---|---|
 | **Final report (Milestone 4 + recommendations)** | **Interactive page: [`milestone4/index.html`](milestone4/index.html)** · report with screenshots: [`milestone4/README.md`](milestone4/README.md) · PDF: [`milestone4/Team_cyro_Final_Report.pdf`](milestone4/Team_cyro_Final_Report.pdf) |
+| **Poster (Dec 11 session)** | [`poster/Team_cyro_Poster.pdf`](poster/Team_cyro_Poster.pdf) (36 × 24 in) · preview: [`poster/Team_cyro_Poster_preview.png`](poster/Team_cyro_Poster_preview.png) · source: [`poster/poster.html`](poster/poster.html) |
 | Milestone 3 – D3 visualizations (submitted, unchanged) | Interactive page: [`milestone3/index.html`](milestone3/index.html) · write-up: [`milestone3/README.md`](milestone3/README.md) |
 | Milestone 2 – Data handling & sketches (submitted, unchanged) | [`report/Team_cyro_Milestone2.pdf`](report/Team_cyro_Milestone2.pdf), sketches in `sketches/`, pipelines described below |
 | Milestone 1 – Proposal | Submitted on Brightspace (topic, datasets and questions are repeated below) |
@@ -151,6 +152,12 @@ Traveled in the CBD, https://data.ny.gov/d/jbxx-kxff, and the MTA CBD Geofence, 
 We do not use Observable notebooks at this stage. If we add any, their URLs will be listed here.
 
 ## AI use
+
+### Poster
+
+Claude (Claude Opus 5.5, through the Claude app) built the poster layout and its print-sized D3 charts (`poster/poster.html`, `poster/poster.js`)
+from our existing chart code, processed data and report text, and exported the PDF. The team chose what the poster shows and reviewed the
+text and every number on it. The poster's short AI disclosure points to this section.
 
 ### Final submission
 

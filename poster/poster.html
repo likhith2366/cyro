@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team cyro · Poster · Congestion Pricing in NYC: What Changed After the Toll?</title>
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<!-- 36 in × 24 in poster, laid out at 96 CSS px per inch (3456 × 2304 px). Export: see poster/README.md -->
+<div class="poster">
+
+<header class="head">
+  <div class="head-text">
+    <div class="kicker">CS-GY 6313 B Information Visualization · Fall 2026 · NYU Tandon · Team cyro (Team 3)</div>
+    <h1>Congestion Pricing in New York City: <span>What Changed After the Toll?</span></h1>
+    <div class="authors">Praneeth Yashovardhan Kadem (pk3206) · Bhavana Peruri (bp2847) · Likhith Vardhan Goruputi (lvg8030)</div>
+  </div>
+  <div class="head-take">
+    <div class="take-label">The short answer</div>
+    <div class="take-text">The toll changed traffic <b>modestly, and mostly where it applies</b>: fewer cars and trucks, slightly faster
+      streets in the zone. Safer streets and a shift to transit or bikes are <b>not</b> visible in the data yet.</div>
+  </div>
+</header>
+
+<div class="cols">
+
+  <!-- ============ LEFT: problem, areas, approach, glance ============ -->
+  <section class="col col-left">
+    <h2 class="sec">The problem</h2>
+    <p>On <b>January 5, 2025</b>, New York became the first U.S. city to charge drivers for entering its core. Most vehicles entering
+      Manhattan at or below <b>60th Street</b> (the Congestion Relief Zone) pay up to <b>$9</b> at peak times. The FDR Drive and West Side
+      Highway stay untolled.</p>
+    <p>Supporters promised faster, safer streets and more transit use; critics warned of costs pushed onto nearby neighborhoods.
+      <b>What do the public data actually show</b>, almost two years in?</p>
+
+    <h2 class="sec">Where we compare</h2>
+    <div id="locator" class="fig"></div>
+    <p class="cap">Where data allow, we compare <b class="c-in">the zone</b>, <b class="c-adj">the 2 km ring</b>, and
+      <b class="c-rest">the rest of NYC</b>, so citywide trends (return to office, weather, fares) are not mistaken for toll effects.</p>
+
+    <h2 class="sec">Eight questions at a glance</h2>
+    <ol class="glance">
+      <li><span class="q">Q1</span><span class="t">When &amp; where do vehicles enter?</span><span class="v v-info">pattern</span>
+        <span class="a">≈496k tolled entries a weekday; peak at 8 a.m.</span></li>
+      <li><span class="q">Q2</span><span class="t">How have entries changed?</span><span class="v v-yes">down</span>
+        <span class="a">Year two: cars −8% and multi-unit trucks −25% at peak; taxis flat at peak.</span></li>
+      <li><span class="q">Q3</span><span class="t">More traffic on untolled roads?</span><span class="v v-no">no sign</span>
+        <span class="a">Untolled share stayed steady (11–12.4%) after tolling began.</span></li>
+      <li><span class="q">Q4</span><span class="t">Is the zone faster?</span><span class="v v-yes">modest</span>
+        <span class="a">Taxi/FHV +3% (Jan–Aug 2025); rest of NYC slowed.</span></li>
+      <li><span class="q">Q5</span><span class="t">Worse just outside the zone?</span><span class="v v-mixed">mixed</span>
+        <span class="a">Not overall, but 7 of 12 nearby areas had more crashes.</span></li>
+      <li><span class="q">Q6</span><span class="t">More subway or Citi Bike trips in?</span><span class="v v-mixed">mixed</span>
+        <span class="a">Subway +3.4%, but up citywide; Citi Bike −7%.</span></li>
+      <li><span class="q">Q7</span><span class="t">Fewer crashes in the zone?</span><span class="v v-no">no lasting gain</span>
+        <span class="a">−3% in 2025, back to the 2024 level in 2026.</span></li>
+      <li><span class="q">Q8</span><span class="t">Who gained, who paid?</span><span class="v v-mixed">uneven</span>
+        <span class="a">Safety is what separates neighborhoods.</span></li>
+    </ol>
+  </section>
+
+  <!-- ============ CENTER: six key visualizations ============ -->
+  <section class="col col-mid">
+    <div class="band"><span class="band-n">1</span>Who still drives in?</div>
+    <div class="row">
+      <figure class="panel">
+        <div class="ptag">Q1 · When and where</div>
+        <div class="phead">About <b>half a million</b> tolled vehicles enter each weekday, most at the 60th St line and the tunnels.</div>
+        <div id="p-q1" class="fig"></div>
+        <figcaption>Average tolled entries per weekday hour (452 weekdays, Jan 2025 – Oct 2026). Source: MTA CRZ Vehicle Entries.</figcaption>
+      </figure>
+      <figure class="panel">
+        <div class="ptag">Q2 · Change since the toll</div>
+        <div class="phead">Entries fell again in year two, led by <b>cars and trucks</b>; taxis and ride-hail were flat at peak, up 5% overnight.</div>
+        <div id="p-q2" class="fig"></div>
+        <figcaption id="p-q2-cap">Change in entries, Jan–Sep 2026 vs. the same weeks of 2025. Source: MTA CRZ Vehicle Entries; MTA Bridges and Tunnels Hourly Crossings.</figcaption>
+      </figure>
+    </div>
+
+    <div class="band"><span class="band-n">2</span>Did the streets get faster and safer?</div>
+    <div class="row">
+      <figure class="panel">
+        <div class="ptag">Q4 · Speed</div>
+        <div class="phead">Zone taxi and for-hire speeds rose <b>+0.27 mph (+3%)</b> in Jan–Aug 2025; the ring and the rest of NYC slowed.</div>
+        <div id="p-q4" class="fig"></div>
+        <figcaption>Monthly taxi/for-hire-vehicle speed, Oct 2019 – Aug 2025 (latest published). Source: MTA CBD Taxi and FHV Speeds.</figcaption>
+      </figure>
+      <figure class="panel">
+        <div class="ptag">Q7 · Safety</div>
+        <div class="phead">Zone crashes dipped <b>3% in 2025</b>, like the rest of NYC, then <b>returned to the 2024 level</b> in 2026.</div>
+        <div id="p-q7" class="fig"></div>
+        <figcaption>Crashes Jan–Sep of each year, indexed to 2024 = 100. Source: NYPD Motor Vehicle Collisions.</figcaption>
+      </figure>
+    </div>
+
+    <div class="band"><span class="band-n">3</span>Where did trips go, and who gained?</div>
+    <div class="row">
+      <figure class="panel">
+        <div class="ptag">Q6 · Transit</div>
+        <div class="phead">Subway trips into the zone rose, but ridership grew <b>just as fast everywhere</b>; Citi Bike trips fell.</div>
+        <div class="stats">
+          <div class="stat"><div class="sv">+3.4%</div><div class="sl">subway riders in<br>Oct 2024 → 2025</div></div>
+          <div class="stat"><div class="sv neg">−7%</div><div class="sl">Citi Bike trips in<br>Oct 2024 → 2025</div></div>
+        </div>
+        <div id="p-q6" class="fig"></div>
+        <figcaption>Subway fare entries by station area vs. the same month of 2024. Source: MTA Subway Ridership and O–D Estimates; Citi Bike.</figcaption>
+      </figure>
+      <figure class="panel">
+        <div class="ptag">Q5 + Q8 · Neighborhoods</div>
+        <div class="phead">The ring overall did not get worse (crashes <b>−1.5%</b>), but <b>safety splits neighborhoods</b>.</div>
+        <div id="p-q8" class="fig"></div>
+        <figcaption>Change in crashes per neighborhood, 2025 vs. same months of 2024. Source: NYPD Collisions; NYC Planning NTAs.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: conclusions, recommendations, team, AI ============ -->
+  <section class="col col-right">
+    <h2 class="sec">Conclusions</h2>
+    <ul class="concl">
+      <li><b>Traffic changed modestly, mostly where the toll applies.</b> Fewer private cars and trucks enter, the two tunnels with pre-toll
+        counts carried 1–3% fewer vehicles, and zone taxi/FHV speeds rose 3% (Jan–Aug 2025).</li>
+      <li><b>The share of traffic on the untolled FDR Drive and West Side Highway stayed steady</b> after tolling began, and the area just
+        outside the zone did not get worse overall.</li>
+      <li><b>Hoped-for side effects are not visible yet.</b> No lasting drop in crashes, subway growth matched the rest of the city, and Citi
+        Bike trips into the zone fell.</li>
+      <li><b>Associations, not proof:</b> return to office, weather and fares changed in 2025 too.</li>
+    </ul>
+
+    <h2 class="sec">Recommendations</h2>
+    <ol class="recs">
+      <li><b>Pair the toll with street design and enforcement</b> where zone crashes rose. <span class="ref">Q7, Q8</span></li>
+      <li><b>Monitor ring hot spots:</b> Central Park, Brooklyn Heights, Downtown Brooklyn. <span class="ref">Q5, Q8</span></li>
+      <li><b>Re-check the untolled roads</b> after the 2028 rise to $12. <span class="ref">Q3</span></li>
+      <li><b>Look beyond the toll for cycling:</b> pricing, docks, weather. <span class="ref">Q6</span></li>
+      <li><b>Publish pre-toll entry counts and post-2025 speeds</b> to measure 2028 properly. <span class="ref">Q2, Q4</span></li>
+    </ol>
+
+    <h2 class="sec">Data &amp; limits</h2>
+    <p class="small">Public MTA, NYPD, Citi Bike and NYC Planning data, aggregated in Python and drawn with D3 v7. Zone entry counts
+      start on toll day, so before/after evidence rests on two tunnels and taxi speeds; neighborhood crash counts are small.</p>
+
+    <div class="explore">
+      <div id="qr" class="qr"></div>
+      <div>
+        <div class="ex-head">Explore all 8 interactive charts</div>
+        <div class="ex-text">Repository, report and code:<br><b>github.com/likhith2366/cyro</b><br>Interactive report:
+          <code>milestone4/index.html</code></div>
+      </div>
+    </div>
+
+    <h2 class="sec">Team</h2>
+    <p class="small"><b>Praneeth:</b> data pipeline; speed &amp; safety (Q4, Q5, Q7). <b>Bhavana:</b> transit &amp; neighborhoods (Q6, Q8);
+      hand-drawn sketches. <b>Likhith:</b> vehicle entries (Q1–Q3); final report and repository.</p>
+
+    <div class="ai">
+      <b>AI disclosure.</b> We used Claude (Anthropic, Claude Opus 5.5) to draft D3 code, report text and this poster’s layout and
+      charts from our data and findings. The topic, questions, datasets, sketches and interpretations are the team’s; we reviewed every
+      number. Full statement: <b>README.md → “AI use”</b> in the repository.
+    </div>
+  </section>
+</div>
+</div>
+
+<script src="../milestone3/vendor/d3.v7.min.js"></script>
+<script src="poster.js"></script>
+</body>
+</html>
