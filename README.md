@@ -20,6 +20,10 @@ transit use changed, and where.
 | Milestone 2 – Data handling & sketches (submitted, unchanged) | [`report/Team_cyro_Milestone2.pdf`](report/Team_cyro_Milestone2.pdf), sketches in `sketches/`, pipelines described below |
 | Milestone 1 – Proposal | Submitted on Brightspace (topic, datasets and questions are repeated below) |
 
+**Code version for each milestone** (all on branch `main`; view one with `git checkout <tag>` or GitHub → Tags):
+Milestone 2 = tag `milestone2` (commit `be5072d`) · Milestone 3 = `milestone3` (`ee6d9ea`) · Milestone 4 = `milestone4` (`e68258b`) ·
+Final report and poster = `final` (latest commit on `main`).
+
 ### How to view the visualizations (Milestone 4, final)
 
 ```bash
@@ -119,6 +123,10 @@ On macOS or Linux, `bash run_all.sh` runs the same list. A free Socrata app toke
 All datasets are public. No API key is needed; the scripts use the Socrata SODA API with server-side
 aggregation (`$select`, `$group`, `within_polygon`) so only small summaries are downloaded.
 
+**Access limits:** the raw data is too large for this repository (the crash and ridership tables have millions of rows, and the
+Citi Bike files are about 1 GB), so the scripts fetch it from the sources below. The processed tables that the charts read are
+committed in `data/processed/`. A free Socrata app token is optional and only avoids rate limits.
+
 | Dataset | Publisher | URL | Used for |
 |---------|-----------|-----|----------|
 | MTA Congestion Relief Zone Vehicle Entries: Beginning 2025 | NY State Open Data | https://data.ny.gov/d/t6yz-b64h | Q1, Q2, Q3 |
@@ -149,9 +157,11 @@ Traveled in the CBD, https://data.ny.gov/d/jbxx-kxff, and the MTA CBD Geofence, 
 
 ## Observable
 
-We do not use Observable notebooks at this stage. If we add any, their URLs will be listed here.
+We did not use Observable notebooks. All visualizations are the D3 pages in `milestone3/`, `milestone4/` and `poster/`.
 
 ## AI use
+
+All three team members used Claude (Claude Opus 5.5), each for the different tasks they worked on.
 
 ### Poster
 
