@@ -32,7 +32,8 @@ cd cyro                       # serve from the repository root
 python3 -m http.server 8000   # any static server works
 ```
 
-Open **http://localhost:8000/milestone4/** (final version). The Milestone 3 version is still at http://localhost:8000/milestone3/.
+Open **http://localhost:8000/milestone4/** (final version). The Milestone 3 version is still at http://localhost:8000/milestone3/,
+and the poster's web version is at http://localhost:8000/poster/poster.html.
 Nothing needs to be installed: D3 v7 is bundled in `milestone3/vendor/` and used by both pages. Opening `index.html` directly from disk does not work because browsers
 block `fetch` on `file://` URLs. Details, screenshots and the full written report are in [`milestone4/README.md`](milestone4/README.md).
 
